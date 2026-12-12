@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 057308421acc42b6a253c12817b06d71, type: 3}
+  m_Name: LevelConfig 1
+  m_EditorClassIdentifier: 
+  <DefensiveBuildingConfig>k__BackingField: {fileID: 11400000, guid: 8c286073817c7ba4882f398597c5abf8,
+    type: 2}
+  _allStages:
+  - {fileID: 11400000, guid: 65c7d70520a26ccf981f765a7d6890b8, type: 2}
+  - {fileID: 11400000, guid: 65c7d70520a26ccf981f765a7d6890b8, type: 2}
+  <WinCurrencyData>k__BackingField:
+    <CurrencyType>k__BackingField: 0
+    <Amount>k__BackingField: 10
+  <ImmediateExplosionConfig>k__BackingField: {fileID: 11400000, guid: 2c953c58a344bf64ca88f2654d6904ed,
+    type: 2}
+  <MinePlacementConfig>k__BackingField: {fileID: 11400000, guid: 642cb7f7bc420aa428c2cc17e2d140cc,
+    type: 2}
