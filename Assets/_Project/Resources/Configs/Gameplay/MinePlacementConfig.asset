@@ -16,4 +16,4 @@ MonoBehaviour:
     type: 2}
   <Currency>k__BackingField:
     <CurrencyType>k__BackingField: 0
-    <Amount>k__BackingField: 0
+    <Amount>k__BackingField: 1

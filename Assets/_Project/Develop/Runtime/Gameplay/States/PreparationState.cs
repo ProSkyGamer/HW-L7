@@ -10,12 +10,12 @@ namespace Runtime.Gameplay.States
 {
     public class PreparationState : State, IUpdatableState
     {
-        private readonly PreparationTiggerService _preparationTiggerService;
+        private readonly PreparationTriggerService _preparationTriggerService;
         private readonly MinesPlacementSystem _minesPlacementSystem;
 
-        public PreparationState(PreparationTiggerService preparationTiggerService, MinesPlacementSystem minesPlacementSystem)
+        public PreparationState(PreparationTriggerService preparationTriggerService, MinesPlacementSystem minesPlacementSystem)
         {
-            _preparationTiggerService = preparationTiggerService;
+            _preparationTriggerService = preparationTriggerService;
             _minesPlacementSystem = minesPlacementSystem;
         }
 
@@ -23,12 +23,12 @@ namespace Runtime.Gameplay.States
         {
             base.Enter();
 
-            _preparationTiggerService.Trigger();
+            _minesPlacementSystem.SwitchCanBeActivated(true);
+            _preparationTriggerService.StartPreparationState();
         }
 
         public void Update(float deltaTime)
         {
-            _preparationTiggerService.Update(deltaTime);
             _minesPlacementSystem.Update(deltaTime);
         }
 
@@ -36,7 +36,8 @@ namespace Runtime.Gameplay.States
         {
             base.Exit();
 
-            _preparationTiggerService.Reset();
+            _preparationTriggerService.Reset();
+            _minesPlacementSystem.SwitchCanBeActivated(false);
         }
     }
 }

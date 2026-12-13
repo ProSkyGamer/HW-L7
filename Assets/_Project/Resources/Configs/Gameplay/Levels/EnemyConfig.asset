@@ -13,3 +13,6 @@ MonoBehaviour:
   m_Name: EnemyConfig
   m_EditorClassIdentifier: 
   <MaxHealth>k__BackingField: 100
+  <ExplosionDamage>k__BackingField: 11
+  <ExplosionRadius>k__BackingField: 5
+  <MoveSpeed>k__BackingField: 3

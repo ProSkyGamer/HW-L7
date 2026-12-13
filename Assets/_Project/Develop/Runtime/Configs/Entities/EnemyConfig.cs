@@ -10,5 +10,8 @@ namespace Runtime.Configs.Entities
     public class EnemyConfig : EntityConfig
     {
         [field: SerializeField] public int MaxHealth { get; private set; }
+        [field: SerializeField] public int ExplosionDamage { get; private set; }
+        [field: SerializeField] public float ExplosionRadius { get; private set; }
+        [field: SerializeField] public float MoveSpeed { get; private set; }
     }
 }

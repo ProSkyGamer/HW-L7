@@ -32,7 +32,7 @@ namespace Runtime.Gameplay.States
         public GameplayStateMachine CreateGameplayStateMachine()
         {
             StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
-            PreparationTiggerService preparationTiggerService = _container.Resolve<PreparationTiggerService>();
+            PreparationTriggerService preparationTriggerService = _container.Resolve<PreparationTriggerService>();
             DefensiveBuildingHolder defensiveBuildingHolder = _container.Resolve<DefensiveBuildingHolder>();
 
             WaitingForGameStartState awaitingForGameStartState = CreateWaitingForGameStartState(_gameplaySceneArgs);
@@ -41,11 +41,10 @@ namespace Runtime.Gameplay.States
             WinState winState = CreateWinState(_gameplaySceneArgs);
 
             ICondition awaitingForGameStartToCoreLoopStateCondition = new CompositeCondition()
-                    .Add(new FuncCondition(() => preparationTiggerService.CanContinue))
+                    .Add(new FuncCondition(() => preparationTriggerService.CanContinue.Value))
                 ;
 
             ICondition coreLoopToWinStateCondition = new CompositeCondition()
-                    .Add(new FuncCondition(() => preparationTiggerService.CanContinue))
                     .Add(new FuncCondition(() => stageProviderService.HasNextStage() == false))
                     .Add(new FuncCondition(() => stageProviderService.CurrentStageResult.Value == StageResult.Completed))
                 ;
@@ -79,7 +78,7 @@ namespace Runtime.Gameplay.States
             coreLoopState.AddState(preparationState);
 
             StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
-            PreparationTiggerService preparationTiggerService = _container.Resolve<PreparationTiggerService>();
+            PreparationTriggerService preparationTriggerService = _container.Resolve<PreparationTriggerService>();
 
             ICondition stageProcessToPreparationStateCondition = new CompositeCondition()
                     .Add(new FuncCondition(() => stageProviderService.CurrentStageResult.Value == StageResult.Completed))
@@ -87,7 +86,7 @@ namespace Runtime.Gameplay.States
 
             ICondition preparationToStageProcessStateCondition = new CompositeCondition()
                     .Add(new FuncCondition(() => stageProviderService.HasNextStage()))
-                    .Add(new FuncCondition(() => preparationTiggerService.CanContinue))
+                    .Add(new FuncCondition(() => preparationTriggerService.CanContinue.Value))
                 ;
 
             coreLoopState.AddTransition(stageProcessState, preparationState, stageProcessToPreparationStateCondition);
@@ -98,13 +97,13 @@ namespace Runtime.Gameplay.States
 
         public WaitingForGameStartState CreateWaitingForGameStartState(GameplaySceneArgs gameplaySceneArgs)
         {
-            return new WaitingForGameStartState(_container.Resolve<PreparationTiggerService>(), _container.Resolve<DefensiveBuildingFactory>(),
+            return new WaitingForGameStartState(_container.Resolve<PreparationTriggerService>(), _container.Resolve<DefensiveBuildingFactory>(),
                 gameplaySceneArgs.LevelConfig.DefensiveBuildingConfig);
         }
 
         public PreparationState CreatePreparationState()
         {
-            return new PreparationState(_container.Resolve<PreparationTiggerService>(),
+            return new PreparationState(_container.Resolve<PreparationTriggerService>(),
                 _container.Resolve<MinesPlacementSystem>());
         }
 

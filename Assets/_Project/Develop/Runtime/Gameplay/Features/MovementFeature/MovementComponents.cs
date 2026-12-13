@@ -24,6 +24,11 @@ namespace Runtime.Gameplay.Features.MovementFeature
         public ReactiveVariable<bool> Value;
     }
 
+    public class IsMoving : IEntityComponent
+    {
+        public ReactiveVariable<bool> Value;
+    }
+
     public class IsRotationEnabled : IEntityComponent
     {
         public ReactiveVariable<bool> Value;

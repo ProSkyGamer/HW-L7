@@ -10,7 +10,7 @@ namespace Runtime.Gameplay.EntitiesCore
 {
     public partial class Entity
     {
-        public event Action Initialized;
+        public event Action<Entity> Initialized;
 
         private readonly Dictionary<Type, IEntityComponent> _components = new();
         private readonly List<IEntitySystem> _systems = new();
@@ -78,7 +78,7 @@ namespace Runtime.Gameplay.EntitiesCore
 
             IsInitialized = true;
 
-            Initialized?.Invoke();
+            Initialized?.Invoke(this);
         }
 
         public void Update(float deltaTime)

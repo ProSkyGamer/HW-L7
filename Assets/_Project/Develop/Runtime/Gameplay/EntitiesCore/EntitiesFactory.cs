@@ -44,7 +44,11 @@ namespace Runtime.Gameplay.EntitiesCore
             _monoEntitiesFactory.Create(entity, defensiveBuildingConfig.SpawnPosition, "Gameplay/Entities/DefensiveBuilding");
 
             AddHealthSystemTo(entity, defensiveBuildingConfig.DefaultHealth);
-            AddDeathSystemTo(entity, 1f);
+
+            entity
+                .AddIsDead()
+                .AddInDeathProcess()
+                ;
 
             ICompositeCondition mustDie = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.CurrentHealth.Value <= 0));
@@ -53,20 +57,24 @@ namespace Runtime.Gameplay.EntitiesCore
                 .AddMustDie(mustDie)
                 ;
 
+            entity
+                .AddSystem(new DeathSystem())
+                ;
+
             return entity;
         }
 
-        public Entity CreateEnemyEntity(Vector3 position)
+        public Entity CreateEnemyEntity(Vector3 position, EnemyConfig enemyConfig)
         {
             Entity entity = CreateNew();
 
             _monoEntitiesFactory.Create(entity, position, "Gameplay/Entities/Enemy");
 
-            AddHealthSystemTo(entity, 100);
+            AddHealthSystemTo(entity, enemyConfig.MaxHealth);
             AddDeathSystemTo(entity, 1f);
-            AddRigidbodyMovementSystemTo(entity);
+            AddRigidbodyMovementSystemTo(entity, enemyConfig.MoveSpeed);
             AddTargetingSystemTo(entity);
-            AddAoEDamageSystemTo(entity, 5f, 2f);
+            AddAoEDamageSystemTo(entity, enemyConfig.ExplosionRadius, enemyConfig.ExplosionDamage);
 
             entity.CanMove
                 .Add(new FuncCondition(() => entity.IsDead.Value == false));
@@ -159,6 +167,8 @@ namespace Runtime.Gameplay.EntitiesCore
         {
             Entity entity = CreateNew();
 
+            _monoEntitiesFactory.Create(entity, position, "Gameplay/Entities/Explosion");
+
             AddDeathSystemTo(entity, 0f);
             AddAoEDamageSystemTo(entity, radius, damage);
 
@@ -222,10 +232,11 @@ namespace Runtime.Gameplay.EntitiesCore
                 ;
         }
 
-        private void AddRigidbodyMovementSystemTo(Entity entity)
+        private void AddRigidbodyMovementSystemTo(Entity entity, float moveSpeed)
         {
             entity
-                .AddMovementSpeed(new ReactiveVariable<float>(3))
+                .AddMovementSpeed(new ReactiveVariable<float>(moveSpeed))
+                .AddIsMoving()
                 .AddRotationSpeed(new ReactiveVariable<float>(300f))
                 .AddMovementDirection()
                 .AddRotationDirection()

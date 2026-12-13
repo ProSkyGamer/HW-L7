@@ -11,14 +11,14 @@ namespace Runtime.Gameplay.States
 {
     public class WaitingForGameStartState : State, IUpdatableState
     {
-        private readonly PreparationTiggerService _preparationTiggerService;
+        private readonly PreparationTriggerService _preparationTriggerService;
         private readonly DefensiveBuildingFactory _defensiveBuildingFactory;
         private readonly DefensiveBuildingConfig _defensiveBuildingConfig;
 
-        public WaitingForGameStartState(PreparationTiggerService preparationTiggerService, DefensiveBuildingFactory defensiveBuildingFactory,
+        public WaitingForGameStartState(PreparationTriggerService preparationTriggerService, DefensiveBuildingFactory defensiveBuildingFactory,
             DefensiveBuildingConfig defensiveBuildingConfig)
         {
-            _preparationTiggerService = preparationTiggerService;
+            _preparationTriggerService = preparationTriggerService;
             _defensiveBuildingFactory = defensiveBuildingFactory;
             _defensiveBuildingConfig = defensiveBuildingConfig;
         }
@@ -28,19 +28,18 @@ namespace Runtime.Gameplay.States
             base.Enter();
 
             _defensiveBuildingFactory.CreateAt(_defensiveBuildingConfig);
-            _preparationTiggerService.Trigger();
+            _preparationTriggerService.StartPreparationState();
         }
 
         public void Update(float deltaTime)
         {
-            _preparationTiggerService.Update(deltaTime);
         }
 
         public override void Exit()
         {
             base.Exit();
 
-            _preparationTiggerService.Reset();
+            _preparationTriggerService.Reset();
         }
     }
 }

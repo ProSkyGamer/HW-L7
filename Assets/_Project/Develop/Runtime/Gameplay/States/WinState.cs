@@ -1,5 +1,6 @@
 #region
 
+using Runtime.Configs.Wallet;
 using Runtime.Meta.Statistics;
 using Runtime.Meta.Wallet;
 using Runtime.UI.Gameplay;
@@ -40,8 +41,11 @@ namespace Runtime.Gameplay.States
 
             _winLossStatistics.AddWin();
 
-            _walletService.AddCurrency(_gameplaySceneArgs.LevelConfig.WinCurrencyData.CurrencyType,
-                _gameplaySceneArgs.LevelConfig.WinCurrencyData.Amount);
+            foreach (CurrencyData currencyData in _gameplaySceneArgs.LevelConfig.WinCurrencyData)
+            {
+                _walletService.AddCurrency(currencyData.CurrencyType,
+                    currencyData.Amount);
+            }
 
             _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAsync());
 
