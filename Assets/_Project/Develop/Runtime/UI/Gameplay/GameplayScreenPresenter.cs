@@ -4,6 +4,10 @@
 
 #region
 
+using UnityEngine;
+
+#region
+
 using System;
 using System.Collections.Generic;
 
@@ -32,6 +36,8 @@ using Runtime.UI.Wallet;
 
 #endregion
 
+#endregion
+
 namespace Runtime.UI.Gameplay
 {
     public class GameplayScreenPresenter : IPresenter
@@ -42,7 +48,7 @@ namespace Runtime.UI.Gameplay
         private readonly GameplayPresentersFactory _gameplayPresentersFactory;
 
         private readonly WalletService _walletService;
-        private readonly PreparationTiggerService _preparationTriggerService;
+        private readonly PreparationTriggerService _preparationTriggerService;
         private readonly MinesPlacementSystem _minesPlacementSystem;
         private readonly MinePlacementConfig _minePlacementConfig;
         private readonly ToxicSplashPlacementSystem _toxicSplashPlacementSystem;
@@ -60,7 +66,7 @@ namespace Runtime.UI.Gameplay
         private readonly List<IDisposable> _disposables = new();
 
         public GameplayScreenPresenter(GameplayScreenView view, ProjectPresentersFactory projectPresentersFactory,
-            GameplayPresentersFactory gameplayPresentersFactory, WalletService walletService, PreparationTiggerService preparationTriggerService,
+            GameplayPresentersFactory gameplayPresentersFactory, WalletService walletService, PreparationTriggerService preparationTriggerService,
             MinesPlacementSystem minesPlacementSystem, MinePlacementConfig minePlacementConfig, ToxicSplashPlacementSystem toxicSplashPlacementSystem,
             ToxicSplashPlacementConfig toxicSplashPlacementConfig, TurretsPlacementSystem turretsPlacementSystem,
             TurretPlacementConfig turretPlacementConfig, ViewFactory viewFactory, CurrencyIconConfig currencyIconConfig)
@@ -92,7 +98,7 @@ namespace Runtime.UI.Gameplay
 
             _view.StartNextWaveButtonPressed += OnStartNextWaveButtonPressed;
 
-            IDisposable isTriggeredSubscription = _preparationTriggerService.I.Subscribe(OnIsTriggeredChanged);
+            IDisposable isTriggeredSubscription = _preparationTriggerService.IsTriggered.Subscribe(OnIsTriggeredChanged);
             _view.ChangeNextWaveButtonVisibility(_preparationTriggerService.IsTriggered.Value);
             _disposables.Add(isTriggeredSubscription);
 
@@ -144,6 +150,8 @@ namespace Runtime.UI.Gameplay
         private void CreateToxicSplashPlacementButton()
         {
             _toxicSplashPlacementButton = _viewFactory.CreateView<ButtonView>(ViewIDs.ButtonView);
+
+            Debug.Log($"{_toxicSplashPlacementButton} {_currencyIconConfig} {_toxicSplashPlacementConfig.Currency.CurrencyType}");
 
             _toxicSplashPlacementButton.SetupVisuals(_currencyIconConfig.GetIcon(_toxicSplashPlacementConfig.Currency.CurrencyType),
                 _toxicSplashPlacementConfig.Currency.Amount.ToString(), _toxicSplashPlacementConfig.Icon);
@@ -249,11 +257,6 @@ namespace Runtime.UI.Gameplay
             _minePlacementButton.ChangeSelectedState(newState);
         }
 
-        private void OnPlacementMinesButtonPressed()
-        {
-            _minesPlacementSystem.SwitchPlacementState(!_minesPlacementSystem.IsInPlacementState.Value);
-        }
-
         private void OnStartNextWaveButtonPressed()
         {
             _preparationTriggerService.AllowToContinue();
@@ -262,6 +265,14 @@ namespace Runtime.UI.Gameplay
         private void OnIsTriggeredChanged(bool arg1, bool isTriggered)
         {
             _view.ChangeNextWaveButtonVisibility(isTriggered);
+        }
+
+        private void CreateGameplayStageStatusView()
+        {
+            CurrentGameplayStageStatusPresenter gameplayStageStratusPresenter =
+                _gameplayPresentersFactory.CreateCurrentGameplayStageStatusPresenter(_view.GameplayStageStatus);
+
+            _presenters.Add(gameplayStageStratusPresenter);
         }
 
         private void CreateCurrentWavesView()

@@ -36,7 +36,7 @@ namespace Runtime.UI.Gameplay
                 _container.Resolve<ProjectPresentersFactory>(),
                 _container.Resolve<GameplayPresentersFactory>(),
                 _container.Resolve<WalletService>(),
-                _container.Resolve<PreparationTiggerService>(),
+                _container.Resolve<PreparationTriggerService>(),
                 _container.Resolve<MinesPlacementSystem>(),
                 _gameplaySceneArgs.LevelConfig.MinePlacementConfig,
                 _container.Resolve<ToxicSplashPlacementSystem>(),
@@ -53,6 +53,11 @@ namespace Runtime.UI.Gameplay
                 _container.Resolve<StageProviderService>());
         }
 
+        public CurrentGameplayStageStatusPresenter CreateCurrentGameplayStageStatusPresenter(DoubleIconTextView view)
+        {
+            return new CurrentGameplayStageStatusPresenter(view, _container.Resolve<StageProviderService>());
+        }
+
         public DefeatPopupPresenter CreateDefeatPopupPresenter(DefeatPopupView view)
         {
             return new DefeatPopupPresenter(_container.Resolve<ICoroutinesPerformer>(), view, _container.Resolve<SceneSwitcherService>());
@@ -60,7 +65,12 @@ namespace Runtime.UI.Gameplay
 
         public WinPopupPresenter CreateWinPopupPresenter(WinPopupView view)
         {
-            return new WinPopupPresenter(_container.Resolve<ICoroutinesPerformer>(), view, _container.Resolve<SceneSwitcherService>());
+            return new WinPopupPresenter(_container.Resolve<ICoroutinesPerformer>(),
+                view,
+                _container.Resolve<SceneSwitcherService>(),
+                _gameplaySceneArgs,
+                _container.Resolve<ViewFactory>(),
+                _container.Resolve<ProjectPresentersFactory>());
         }
     }
 }

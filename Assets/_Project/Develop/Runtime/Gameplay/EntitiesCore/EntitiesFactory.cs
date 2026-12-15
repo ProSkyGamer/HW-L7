@@ -51,11 +51,6 @@ namespace Runtime.Gameplay.EntitiesCore
             entity
                 .AddIsDead()
                 .AddInDeathProcess()
-                ;
-
-            entity
-                .AddIsDead()
-                .AddInDeathProcess()
                 .AddHealRequested()
                 ;
 
@@ -65,14 +60,10 @@ namespace Runtime.Gameplay.EntitiesCore
             entity
                 .AddMustDie(mustDie)
                 ;
-            
-            entity
-                .AddSystem(new DeathSystem())
-                .AddSystem(new HealSystem())
-                ;
 
             entity
                 .AddSystem(new DeathSystem())
+                .AddSystem(new HealSystem())
                 ;
 
             return entity;

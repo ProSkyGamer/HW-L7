@@ -13,11 +13,11 @@ namespace Runtime.Gameplay.States
 {
     public class PreparationState : State, IUpdatableState
     {
-        private readonly PreparationTiggerService _preparationTriggerService;
+        private readonly PreparationTriggerService _preparationTriggerService;
         private readonly EntitiesLiveContext _entitiesLiveContext;
         private readonly TargetsSelector _waveComponentsSelector;
 
-        public PreparationState(PreparationTiggerService preparationTriggerService, EntitiesLiveContext entitiesLiveContext)
+        public PreparationState(PreparationTriggerService preparationTriggerService, EntitiesLiveContext entitiesLiveContext)
         {
             _preparationTriggerService = preparationTriggerService;
             _entitiesLiveContext = entitiesLiveContext;
@@ -30,7 +30,7 @@ namespace Runtime.Gameplay.States
         {
             base.Enter();
 
-            _preparationTriggerService.Trigger();
+            _preparationTriggerService.StartPreparationState();
 
             List<Entity> waveLifetimeEntities = _waveComponentsSelector.SelectTargetsFrom(_entitiesLiveContext.Entities);
 
