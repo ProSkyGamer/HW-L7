@@ -2,6 +2,102 @@ namespace Runtime.Gameplay.EntitiesCore
 {
 	public partial class Entity
 	{
+		public Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickInterval ToxicSplashTickIntervalC => GetComponent<Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickInterval>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ToxicSplashTickInterval => ToxicSplashTickIntervalC.Value;
+
+		public bool TryGetToxicSplashTickInterval(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickInterval component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddToxicSplashTickInterval()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickInterval>(new Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickInterval() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddToxicSplashTickInterval(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickInterval>(new Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickInterval() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickCurrentTime ToxicSplashTickCurrentTimeC => GetComponent<Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickCurrentTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ToxicSplashTickCurrentTime => ToxicSplashTickCurrentTimeC.Value;
+
+		public bool TryGetToxicSplashTickCurrentTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickCurrentTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddToxicSplashTickCurrentTime()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickCurrentTime>(new Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickCurrentTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddToxicSplashTickCurrentTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickCurrentTime>(new Runtime.Gameplay.Features.ToxicSplashFeature.ToxicSplashTickCurrentTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeInitialTime WavesLifetimeInitialTimeC => GetComponent<Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeInitialTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> WavesLifetimeInitialTime => WavesLifetimeInitialTimeC.Value;
+
+		public bool TryGetWavesLifetimeInitialTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeInitialTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddWavesLifetimeInitialTime()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeInitialTime>(new Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeInitialTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddWavesLifetimeInitialTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeInitialTime>(new Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeInitialTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeCurrentTime WavesLifetimeCurrentTimeC => GetComponent<Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeCurrentTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> WavesLifetimeCurrentTime => WavesLifetimeCurrentTimeC.Value;
+
+		public bool TryGetWavesLifetimeCurrentTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeCurrentTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddWavesLifetimeCurrentTime()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeCurrentTime>(new Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeCurrentTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddWavesLifetimeCurrentTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeCurrentTime>(new Runtime.Gameplay.Features.ToxicSplashFeature.WavesLifetimeCurrentTime() {Value = value});
+		}
+
 		public Runtime.Gameplay.Features.Teams.EntityTeam EntityTeamC => GetComponent<Runtime.Gameplay.Features.Teams.EntityTeam>();
 
 		public Runtime.Utilities.Reactive.ReactiveVariable<Runtime.Gameplay.Features.Teams.Team> EntityTeam => EntityTeamC.Value;
@@ -230,6 +326,54 @@ namespace Runtime.Gameplay.EntitiesCore
 		public Runtime.Gameplay.EntitiesCore.Entity AddCircleDetectionPoint(Runtime.Utilities.Reactive.ReactiveVariable<UnityEngine.Transform> value)
 		{
 			return AddComponent<Runtime.Gameplay.Features.Sensors.CircleDetectionPoint>(new Runtime.Gameplay.Features.Sensors.CircleDetectionPoint() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ProjectileMovement.ProjectileSpeed ProjectileSpeedC => GetComponent<Runtime.Gameplay.Features.ProjectileMovement.ProjectileSpeed>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ProjectileSpeed => ProjectileSpeedC.Value;
+
+		public bool TryGetProjectileSpeed(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ProjectileMovement.ProjectileSpeed component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddProjectileSpeed()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ProjectileMovement.ProjectileSpeed>(new Runtime.Gameplay.Features.ProjectileMovement.ProjectileSpeed() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddProjectileSpeed(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ProjectileMovement.ProjectileSpeed>(new Runtime.Gameplay.Features.ProjectileMovement.ProjectileSpeed() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ProjectileMovement.ProjectileDestination ProjectileDestinationC => GetComponent<Runtime.Gameplay.Features.ProjectileMovement.ProjectileDestination>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<UnityEngine.Vector3> ProjectileDestination => ProjectileDestinationC.Value;
+
+		public bool TryGetProjectileDestination(out Runtime.Utilities.Reactive.ReactiveVariable<UnityEngine.Vector3> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ProjectileMovement.ProjectileDestination component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<UnityEngine.Vector3>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddProjectileDestination()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ProjectileMovement.ProjectileDestination>(new Runtime.Gameplay.Features.ProjectileMovement.ProjectileDestination() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<UnityEngine.Vector3>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddProjectileDestination(Runtime.Utilities.Reactive.ReactiveVariable<UnityEngine.Vector3> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ProjectileMovement.ProjectileDestination>(new Runtime.Gameplay.Features.ProjectileMovement.ProjectileDestination() {Value = value});
 		}
 
 		public Runtime.Gameplay.Features.MovementFeature.MovementSpeed MovementSpeedC => GetComponent<Runtime.Gameplay.Features.MovementFeature.MovementSpeed>();
@@ -594,6 +738,200 @@ namespace Runtime.Gameplay.EntitiesCore
 		public Runtime.Gameplay.EntitiesCore.Entity AddMustSelfRelease(Runtime.Utility.Conditions.ICompositeCondition value)
 		{
 			return AddComponent<Runtime.Gameplay.Features.LifeCycle.MustSelfRelease>(new Runtime.Gameplay.Features.LifeCycle.MustSelfRelease() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ImmediateExplosionFeature.IsImmediateExplosion IsImmediateExplosionC => GetComponent<Runtime.Gameplay.Features.ImmediateExplosionFeature.IsImmediateExplosion>();
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsImmediateExplosion()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ImmediateExplosionFeature.IsImmediateExplosion>(new Runtime.Gameplay.Features.ImmediateExplosionFeature.IsImmediateExplosion() );
+		}
+
+		public Runtime.Gameplay.Features.HealFeature.HealRequested HealRequestedC => GetComponent<Runtime.Gameplay.Features.HealFeature.HealRequested>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent<System.Single> HealRequested => HealRequestedC.Value;
+
+		public bool TryGetHealRequested(out Runtime.Utilities.Reactive.ReactiveEvent<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.HealFeature.HealRequested component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddHealRequested()
+		{
+			return AddComponent<Runtime.Gameplay.Features.HealFeature.HealRequested>(new Runtime.Gameplay.Features.HealFeature.HealRequested() { Value = new Runtime.Utilities.Reactive.ReactiveEvent<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddHealRequested(Runtime.Utilities.Reactive.ReactiveEvent<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.HealFeature.HealRequested>(new Runtime.Gameplay.Features.HealFeature.HealRequested() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownInitialTime ShootCooldownInitialTimeC => GetComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownInitialTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ShootCooldownInitialTime => ShootCooldownInitialTimeC.Value;
+
+		public bool TryGetShootCooldownInitialTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownInitialTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootCooldownInitialTime()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownInitialTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownInitialTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootCooldownInitialTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownInitialTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownInitialTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownCurrentTime ShootCooldownCurrentTimeC => GetComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownCurrentTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ShootCooldownCurrentTime => ShootCooldownCurrentTimeC.Value;
+
+		public bool TryGetShootCooldownCurrentTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownCurrentTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootCooldownCurrentTime()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownCurrentTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownCurrentTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootCooldownCurrentTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownCurrentTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootCooldownCurrentTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessInitialTime ShootProcessInitialTimeC => GetComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessInitialTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ShootProcessInitialTime => ShootProcessInitialTimeC.Value;
+
+		public bool TryGetShootProcessInitialTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessInitialTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootProcessInitialTime()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessInitialTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessInitialTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootProcessInitialTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessInitialTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessInitialTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessCurrentTime ShootProcessCurrentTimeC => GetComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessCurrentTime>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Single> ShootProcessCurrentTime => ShootProcessCurrentTimeC.Value;
+
+		public bool TryGetShootProcessCurrentTime(out Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessCurrentTime component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Single>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootProcessCurrentTime()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessCurrentTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessCurrentTime() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Single>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootProcessCurrentTime(Runtime.Utilities.Reactive.ReactiveVariable<System.Single> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessCurrentTime>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootProcessCurrentTime() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ExplosiveShooting.InShootProcess InShootProcessC => GetComponent<Runtime.Gameplay.Features.ExplosiveShooting.InShootProcess>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> InShootProcess => InShootProcessC.Value;
+
+		public bool TryGetInShootProcess(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ExplosiveShooting.InShootProcess component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInShootProcess()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.InShootProcess>(new Runtime.Gameplay.Features.ExplosiveShooting.InShootProcess() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddInShootProcess(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.InShootProcess>(new Runtime.Gameplay.Features.ExplosiveShooting.InShootProcess() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ExplosiveShooting.ShootRequest ShootRequestC => GetComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootRequest>();
+
+		public Runtime.Utilities.Reactive.ReactiveEvent ShootRequest => ShootRequestC.Value;
+
+		public bool TryGetShootRequest(out Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ExplosiveShooting.ShootRequest component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveEvent);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootRequest()
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootRequest>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootRequest() { Value = new Runtime.Utilities.Reactive.ReactiveEvent() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootRequest(Runtime.Utilities.Reactive.ReactiveEvent value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootRequest>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootRequest() {Value = value});
+		}
+
+		public Runtime.Gameplay.Features.ExplosiveShooting.ShootPoint ShootPointC => GetComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootPoint>();
+
+		public UnityEngine.Transform ShootPoint => ShootPointC.Value;
+
+		public bool TryGetShootPoint(out UnityEngine.Transform value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.ExplosiveShooting.ShootPoint component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(UnityEngine.Transform);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddShootPoint(UnityEngine.Transform value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.ExplosiveShooting.ShootPoint>(new Runtime.Gameplay.Features.ExplosiveShooting.ShootPoint() {Value = value});
 		}
 
 		public Runtime.Gameplay.Features.Enemy.IsEnemy IsEnemyC => GetComponent<Runtime.Gameplay.Features.Enemy.IsEnemy>();

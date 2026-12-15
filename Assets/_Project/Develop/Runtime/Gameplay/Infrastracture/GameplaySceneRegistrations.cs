@@ -3,6 +3,7 @@
 using System;
 using Runtime.Gameplay.EntitiesCore;
 using Runtime.Gameplay.EntitiesCore.Mono;
+using Runtime.Gameplay.Features.AbilitiesFeature;
 using Runtime.Gameplay.Features.AI;
 using Runtime.Gameplay.Features.DefensiveBuilding;
 using Runtime.Gameplay.Features.Enemy;
@@ -10,8 +11,12 @@ using Runtime.Gameplay.Features.ImmediateExplosionFeature;
 using Runtime.Gameplay.Features.MinesFeature;
 using Runtime.Gameplay.Features.PreparationState;
 using Runtime.Gameplay.Features.StagesFeature;
+using Runtime.Gameplay.Features.ToxicSplashFeature;
+using Runtime.Gameplay.Features.TurretsFeature;
+using Runtime.Gameplay.Features.UtilityPlacement;
 using Runtime.Gameplay.States;
 using Runtime.Infrastructure.DI;
+using Runtime.Meta.Abilities;
 using Runtime.Meta.Wallet;
 using Runtime.UI;
 using Runtime.UI.Core;
@@ -50,8 +55,13 @@ namespace Runtime.Gameplay.Infrastracture
 
             container.RegisterAsSingle(CreateImmediateExplosionsFactory);
             container.RegisterAsSingle(CreateMinesFactory);
+            container.RegisterAsSingle(CreateToxicSplashFactory);
+            container.RegisterAsSingle(CreateTurretsFactory);
             container.RegisterAsSingle(CreateImmediateExplosionSystem);
             container.RegisterAsSingle(CreateMinesPlacementSystem);
+            container.RegisterAsSingle(CreateToxicSplashPlacementSystem);
+            container.RegisterAsSingle(CreateTurretsPlacementSystem);
+            container.RegisterAsSingle(CreateUtilityPlacementSystem);
             container.RegisterAsSingle<IInput>(CreateKeyboardMouseInput);
 
             container.RegisterAsSingle(CreateDefensiveBuildingHolder).NonLazy();
@@ -60,6 +70,9 @@ namespace Runtime.Gameplay.Infrastracture
             container.RegisterAsSingle(CreateGameplayUIRoot).NonLazy();
             container.RegisterAsSingle(CreateGameplayScreenView).NonLazy();
             container.RegisterAsSingle(CreateGameplayPresentersFactory);
+
+            container.RegisterAsSingle(CreateAbilityEffectsFactory);
+            container.RegisterAsSingle(CreatePermanentAbilitiesRunner);
         }
 
         private static EntitiesFactory CreateEntitiesFactory(DIContainer c)
@@ -193,6 +206,47 @@ namespace Runtime.Gameplay.Infrastracture
         private static GameplayPresentersFactory CreateGameplayPresentersFactory(DIContainer c)
         {
             return new GameplayPresentersFactory(c);
+        }
+
+        private static ToxicSplashPlacementSystem CreateToxicSplashPlacementSystem(DIContainer c)
+        {
+            return new ToxicSplashPlacementSystem(c.Resolve<IInput>(), c.Resolve<ToxicSplashFactory>(),
+                _gameplaySceneArgs.LevelConfig.ToxicSplashPlacementConfig,
+                c.Resolve<WalletService>(), Layers.GroundLayerMask);
+        }
+
+        private static ToxicSplashFactory CreateToxicSplashFactory(DIContainer c)
+        {
+            return new ToxicSplashFactory(c);
+        }
+
+        private static TurretsFactory CreateTurretsFactory(DIContainer c)
+        {
+            return new TurretsFactory(c);
+        }
+
+        private static TurretsPlacementSystem CreateTurretsPlacementSystem(DIContainer c)
+        {
+            return new TurretsPlacementSystem(c.Resolve<IInput>(), c.Resolve<TurretsFactory>(),
+                _gameplaySceneArgs.LevelConfig.TurretPlacementConfig,
+                c.Resolve<WalletService>(), Layers.GroundLayerMask);
+        }
+
+        private static UtilityPlacementSystem CreateUtilityPlacementSystem(DIContainer c)
+        {
+            return new UtilityPlacementSystem(c.Resolve<MinesPlacementSystem>(),
+                c.Resolve<ToxicSplashPlacementSystem>(),
+                c.Resolve<TurretsPlacementSystem>());
+        }
+
+        private static AbilityEffectsFactory CreateAbilityEffectsFactory(DIContainer c)
+        {
+            return new AbilityEffectsFactory(c);
+        }
+
+        private static PermanentAbilitiesRunner CreatePermanentAbilitiesRunner(DIContainer c)
+        {
+            return new PermanentAbilitiesRunner(c.Resolve<AbilitiesService>(), c.Resolve<AbilityEffectsFactory>());
         }
     }
 }

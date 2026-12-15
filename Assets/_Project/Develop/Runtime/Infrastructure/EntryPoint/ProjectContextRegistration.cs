@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using Runtime.Configs.Levels;
 using Runtime.Infrastructure.DI;
+using Runtime.Meta.Abilities;
 using Runtime.Meta.Statistics;
 using Runtime.Meta.Wallet;
 using Runtime.UI;
@@ -42,6 +43,7 @@ namespace Runtime.Infrastructure.EntryPoint
             container.RegisterAsSingle(CreatePlayerDataProvider).NonLazy();
 
             container.RegisterAsSingle(CreateWalletService).NonLazy();
+            container.RegisterAsSingle(CreateAbilitiesService).NonLazy();
             container.RegisterAsSingle(CreateWinLossStatistics).NonLazy();
             container.RegisterAsSingle(CreatePresentersFactory);
             container.RegisterAsSingle(CreateViewFactory);
@@ -142,6 +144,14 @@ namespace Runtime.Infrastructure.EntryPoint
 
             return new WalletService(c.Resolve<PlayerDataProvider>(),
                 currencies);
+        }
+
+        private static AbilitiesService CreateAbilitiesService(DIContainer c)
+        {
+            return new AbilitiesService(c.Resolve<ConfigProviderService>(),
+                c.Resolve<WalletService>(),
+                c.Resolve<PlayerDataProvider>(),
+                c.Resolve<ICoroutinesPerformer>());
         }
 
         private static ProjectPresentersFactory CreatePresentersFactory(DIContainer c)

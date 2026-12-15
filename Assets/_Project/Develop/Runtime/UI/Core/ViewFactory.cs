@@ -19,7 +19,10 @@ namespace Runtime.UI.Core
             { ViewIDs.CurrencyView, "UI/Wallet/CurrencyView" },
             { ViewIDs.DoubleTextView, "UI/Common/DoubleTextView" },
             { ViewIDs.DefeatPopup, "UI/Gameplay/DefeatPopup" },
-            { ViewIDs.WinPopup, "UI/Gameplay/WinPopup" }
+            { ViewIDs.WinPopup, "UI/Gameplay/WinPopup" },
+            { ViewIDs.ButtonView, "UI/Gameplay/ButtonView" },
+            { ViewIDs.AbilitiesShopPopup, "UI/Abilities/AbilityShopPopup" },
+            { ViewIDs.AbilityShopItemView, "UI/Abilities/AbilityShopItemView" }
         };
 
         public ViewFactory(ResourcesAssetsLoader assetsLoader)

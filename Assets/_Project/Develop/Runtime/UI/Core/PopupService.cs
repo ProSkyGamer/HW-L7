@@ -23,7 +23,7 @@ namespace Runtime.UI.Core
         }
 
         protected ViewFactory ViewFactory;
-        private ProjectPresentersFactory _projectPresentersFactory;
+        protected ProjectPresentersFactory ProjectPresentersFactory;
 
         private readonly Dictionary<PopupPresenterBase, PopupInfo> _presenterToViewInfo = new();
 
@@ -32,7 +32,7 @@ namespace Runtime.UI.Core
         public PopupService(ViewFactory viewFactory, ProjectPresentersFactory projectPresentersFactory)
         {
             ViewFactory = viewFactory;
-            _projectPresentersFactory = projectPresentersFactory;
+            ProjectPresentersFactory = projectPresentersFactory;
         }
 
         protected void OnPopupCreated(PopupPresenterBase popup, PopupViewBase view, Action closeCallback = null)

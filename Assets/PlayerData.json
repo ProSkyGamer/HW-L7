@@ -1,1 +1,5 @@
+<<<<<<< Updated upstream
 {"WalletData":{"Gold":50},"WinCount":4,"LossCount":0}
+=======
+{"WalletData":{"Gold":10,"Diamond":111},"WinCount":3,"LossCount":0,"AbilitiesLevels":{"DamageFirstEnemies":2,"HealTower":1,"ImmediateExplosion":4}}
+>>>>>>> Stashed changes

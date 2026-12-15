@@ -1,6 +1,5 @@
 ﻿#region
 
-using System;
 using System.Collections.Generic;
 using Runtime.Meta.Statistics;
 using Runtime.UI.CommonView;
@@ -52,7 +51,10 @@ namespace Runtime.UI.WinLossCount
 
         public void Dispose()
         {
-            throw new NotImplementedException();
+            foreach (IPresenter presenter in _presenters)
+            {
+                presenter.Dispose();
+            }
         }
     }
 }

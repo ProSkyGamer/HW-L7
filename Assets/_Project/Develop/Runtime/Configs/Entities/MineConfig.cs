@@ -8,7 +8,7 @@ using UnityEngine;
 
 namespace Runtime.Configs.Entities
 {
-    [CreateAssetMenu(fileName = "MineConfig", menuName = "Configs/Gameplay/MineConfig", order = 0)]
+    [CreateAssetMenu(fileName = "MineConfig", menuName = "Configs/Gameplay/Placables/MineConfig", order = 0)]
     public class MineConfig : EntityConfig
     {
         [field: SerializeField] public float ExplosionRadius { get; private set; }

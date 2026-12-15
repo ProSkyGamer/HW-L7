@@ -20,7 +20,8 @@ namespace Runtime.UI.MainMenu
         {
             return new MainMenuScreenPresenter(view,
                 _container.Resolve<ProjectPresentersFactory>(),
-                _container.Resolve<LevelLoadingService>());
+                _container.Resolve<LevelLoadingService>(),
+                _container.Resolve<MainMenuPopupService>());
         }
     }
 }

@@ -12,5 +12,6 @@ namespace Runtime.Utility.DataSaves
         public Dictionary<CurrencyTypes, int> WalletData;
         public int WinCount;
         public int LossCount;
+        public Dictionary<string, int> AbilitiesLevels = new();
     }
 }

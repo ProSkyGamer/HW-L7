@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8011d14da9e292d4bb0087f65e6fdb82, type: 3}
+  m_Name: DamageFirstEnemiesAbilityConfig
+  m_EditorClassIdentifier: 
+  _id: DamageFirstEnemies
+  <DisplayName>k__BackingField: Instant damage
+  <Description>k__BackingField: 'Deal damage equal to {0} of max hp to first {1}
+    enemies each wave '
+  <Icon>k__BackingField: {fileID: 21300000, guid: 673942666bbcb4284a801271f86a9eab,
+    type: 3}
+  _levels:
+  - <Cost>k__BackingField:
+      <CurrencyType>k__BackingField: 1
+      <Amount>k__BackingField: 10
+    <DamagePercent>k__BackingField: 20
+    <EnemiesCount>k__BackingField: 2
+  - <Cost>k__BackingField:
+      <CurrencyType>k__BackingField: 1
+      <Amount>k__BackingField: 15
+    <DamagePercent>k__BackingField: 20
+    <EnemiesCount>k__BackingField: 3
+  - <Cost>k__BackingField:
+      <CurrencyType>k__BackingField: 1
+      <Amount>k__BackingField: 20
+    <DamagePercent>k__BackingField: 20
+    <EnemiesCount>k__BackingField: 4
+  - <Cost>k__BackingField:
+      <CurrencyType>k__BackingField: 1
+      <Amount>k__BackingField: 30
+    <DamagePercent>k__BackingField: 30
+    <EnemiesCount>k__BackingField: 4
+  - <Cost>k__BackingField:
+      <CurrencyType>k__BackingField: 1
+      <Amount>k__BackingField: 50
+    <DamagePercent>k__BackingField: 30
+    <EnemiesCount>k__BackingField: 6

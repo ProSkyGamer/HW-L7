@@ -7,9 +7,12 @@ using Runtime.Gameplay.EntitiesCore.Mono;
 using Runtime.Gameplay.Features.AwaitingExplosion;
 using Runtime.Gameplay.Features.DamageRequesting;
 using Runtime.Gameplay.Features.DealAoEDamage;
+using Runtime.Gameplay.Features.ExplosiveShooting;
+using Runtime.Gameplay.Features.HealFeature;
 using Runtime.Gameplay.Features.LifeCycle;
 using Runtime.Gameplay.Features.MovementFeature;
 using Runtime.Gameplay.Features.MoveToTargetFeature;
+using Runtime.Gameplay.Features.ProjectileMovement;
 using Runtime.Gameplay.Features.Targeting;
 using Runtime.Gameplay.Features.TargetSelection;
 using Runtime.Gameplay.Features.Teams;
@@ -46,11 +49,22 @@ namespace Runtime.Gameplay.EntitiesCore
             AddHealthSystemTo(entity, defensiveBuildingConfig.DefaultHealth);
             AddDeathSystemTo(entity, 1f);
 
+            entity
+                .AddIsDead()
+                .AddInDeathProcess()
+                .AddHealRequested()
+                ;
+
             ICompositeCondition mustDie = new CompositeCondition()
                 .Add(new FuncCondition(() => entity.CurrentHealth.Value <= 0));
 
             entity
                 .AddMustDie(mustDie)
+                ;
+            
+            entity
+                .AddSystem(new DeathSystem())
+                .AddSystem(new HealSystem())
                 ;
 
             return entity;
@@ -104,37 +118,16 @@ namespace Runtime.Gameplay.EntitiesCore
 
             _monoEntitiesFactory.Create(entity, position, "Gameplay/Entities/Mine");
 
-            AddDeathSystemTo(entity, 0f);
+            AddBrainControlledDeathSystemTo(entity, 0f);
             AddAoEDamageSystemTo(entity, mineConfig.ExplosionRadius, mineConfig.ExplosionDamage);
+
+            AddTargetingSystemTo(entity, mineConfig.ActivationRadius);
 
             entity
                 .AddExplosionDamagingTeams(new ReactiveVariable<List<Team>>(new List<Team>(mineConfig.DamagingTeams)))
                 .AddExplosionDelayCurrentTime()
                 .AddExplosionDelayInitialTime(new ReactiveVariable<float>(0f))
-                .AddIsExplosionDelayTriggered()
-                .AddIsExplosionTriggered()
                 ;
-
-            ICompositeCondition mustExplode = new CompositeCondition()
-                    .Add(new FuncCondition(() => entity.IsExplosionDelayTriggered.Value))
-                    .Add(new FuncCondition(() => entity.ExplosionDelayCurrentTime.Value >= entity.ExplosionDelayInitialTime.Value))
-                ;
-
-            ICompositeCondition mustDie = new CompositeCondition()
-                .Add(new FuncCondition(() => entity.IsExplosionTriggered.Value));
-
-            entity
-                .AddMustExplode(mustExplode)
-                .AddMustDie(mustDie)
-                ;
-
-            TargetSelector explosionTriggerSelector = new(entity,
-                TargetComparisonConditions.ClosestToSource,
-                TargetSelectorConditions.NotDead,
-                TargetSelectorConditions.NotSource,
-                TargetSelectorConditions.BelongsToTeam(Team.Attackers),
-                TargetSelectorConditions.WithinRangeFromPoint(mineConfig.ActivationRadius, entity.Transform)
-            );
 
             TargetsSelector aoeDamageTargetSelector = new(entity,
                 TargetSelectorConditions.CanTakeDamage,
@@ -146,9 +139,67 @@ namespace Runtime.Gameplay.EntitiesCore
             );
 
             entity
-                .AddSystem(new AwaitingExplosionDelayTriggerSystem(_entitiesLiveContext, explosionTriggerSelector))
-                .AddSystem(new AwaitingExplosionTimerProcessSystem())
-                .AddSystem(new AwaitingExplosionTriggerSystem())
+                .AddSystem(new DealAoEDamageSystem(aoeDamageTargetSelector, _entitiesLiveContext))
+                ;
+
+            return entity;
+        }
+
+        public Entity CreateTurretEntity(Vector3 position, TurretConfig config)
+        {
+            Entity entity = CreateNew();
+
+            _monoEntitiesFactory.Create(entity, position, "Gameplay/Entities/Turret");
+
+            AddTargetingSystemTo(entity, config.DetectionRadius);
+            AddRotationSystemTo(entity, config.RotationSpeed);
+            AddExplosiveShootingSystemTo(entity, config.ShootInterval, config.ShootDuration);
+
+            entity
+                .AddIsMovementEnabled()
+                ;
+
+            ExplosiveShotParameters shotParameters = new(config.ProjectileSpeed,
+                config.ProjectileContactRadius,
+                config.ExplosionRadius,
+                config.ExplosionDamage,
+                config.DamagingTeams);
+
+            entity
+                .AddSystem(new SetRotationDirectionToTarget())
+                .AddSystem(new TransformRotationSystem())
+                .AddSystem(new ShootExplosiveProjectileSystem(this, _entitiesLiveContext, shotParameters))
+                ;
+
+            return entity;
+        }
+
+        public Entity CreateToxicSplashEntity(Vector3 position, ToxicSplashConfig config)
+        {
+            Entity entity = CreateNew();
+
+            _monoEntitiesFactory.Create(entity, position, "Gameplay/Entities/ToxicSplash");
+
+            AddBrainControlledDeathSystemTo(entity, 0f);
+            AddAoEDamageSystemTo(entity, config.Radius, config.DamagePerTick);
+
+            entity
+                .AddToxicSplashTickInterval(new ReactiveVariable<float>(config.TickInterval))
+                .AddToxicSplashTickCurrentTime()
+                .AddWavesLifetimeCurrentTime()
+                .AddWavesLifetimeInitialTime(new ReactiveVariable<float>(config.WavesDuration))
+                ;
+
+            TargetsSelector aoeDamageTargetSelector = new(entity,
+                TargetSelectorConditions.CanTakeDamage,
+                TargetSelectorConditions.HasHealth,
+                TargetSelectorConditions.NotSource,
+                TargetSelectorConditions.NotDead,
+                TargetSelectorConditions.BelongsToAnyFollowingTeam(new List<Team>(config.DamagingTeams)),
+                TargetSelectorConditions.WithinRangeFromPoint(entity.AoEDamageRadius.Value, entity.Transform)
+            );
+
+            entity
                 .AddSystem(new DealAoEDamageSystem(aoeDamageTargetSelector, _entitiesLiveContext))
                 ;
 
@@ -168,6 +219,7 @@ namespace Runtime.Gameplay.EntitiesCore
                 .AddExplosionDelayInitialTime(new ReactiveVariable<float>(0f))
                 .AddIsExplosionDelayTriggered(new ReactiveVariable<bool>(true))
                 .AddIsExplosionTriggered()
+                .AddIsImmediateExplosion()
                 ;
 
             ICompositeCondition mustExplode = new CompositeCondition()
@@ -199,6 +251,150 @@ namespace Runtime.Gameplay.EntitiesCore
                 ;
 
             return entity;
+        }
+
+        public Entity CreateRangedEnemyEntity(Vector3 position, RangedEnemyConfig config)
+        {
+            Entity entity = CreateNew();
+
+            _monoEntitiesFactory.Create(entity, position, "Gameplay/Entities/RangedEnemy");
+
+            AddHealthSystemTo(entity, config.MaxHealth);
+            AddDeathSystemTo(entity, 1f);
+            AddRigidbodyMovementSystemTo(entity, config.MoveSpeed);
+            AddTargetingSystemTo(entity, config.ShootDistance);
+            AddExplosiveShootingSystemTo(entity, config.ShootInterval, config.ShootDuration);
+
+            entity.CanMove
+                .Add(new FuncCondition(() => entity.IsDead.Value == false));
+
+            entity.CanRotate
+                .Add(new FuncCondition(() => entity.IsDead.Value == false));
+
+            ICompositeCondition mustDie = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.CurrentHealth.Value <= 0));
+
+            entity
+                .AddMustDie(mustDie)
+                ;
+
+            ExplosiveShotParameters shotParameters = new(config.ProjectileSpeed,
+                config.ProjectileContactRadius,
+                config.ExplosionRadius,
+                config.ExplosionDamage,
+                config.DamagingTeams);
+
+            entity
+                .AddSystem(new SetMoveDirectionToTarget())
+                .AddSystem(new ShootExplosiveProjectileSystem(this, _entitiesLiveContext, shotParameters))
+                ;
+
+            return entity;
+        }
+
+        public Entity CreateExplosiveProjectile(Vector3 position, Vector3 destination, ExplosiveShotParameters shot)
+        {
+            Entity entity = CreateNew();
+
+            _monoEntitiesFactory.Create(entity, position, "Gameplay/Entities/ExplosiveProjectile");
+
+            AddDeathSystemTo(entity, 0f);
+            AddAoEDamageSystemTo(entity, shot.ExplosionRadius, shot.ExplosionDamage);
+
+            entity
+                .AddProjectileSpeed(new ReactiveVariable<float>(shot.ProjectileSpeed))
+                .AddProjectileDestination(new ReactiveVariable<Vector3>(destination))
+                ;
+
+            entity
+                .AddExplosionDamagingTeams(new ReactiveVariable<List<Team>>(new List<Team>(shot.DamagingTeams)))
+                .AddExplosionDelayCurrentTime()
+                .AddExplosionDelayInitialTime(new ReactiveVariable<float>(0f))
+                .AddIsExplosionDelayTriggered()
+                .AddIsExplosionTriggered()
+                ;
+
+            ICompositeCondition mustExplode = new CompositeCondition()
+                    .Add(new FuncCondition(() => entity.IsExplosionDelayTriggered.Value))
+                    .Add(new FuncCondition(() => entity.ExplosionDelayCurrentTime.Value >= entity.ExplosionDelayInitialTime.Value))
+                ;
+
+            ICompositeCondition mustDie = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.IsExplosionTriggered.Value));
+
+            entity
+                .AddMustExplode(mustExplode)
+                .AddMustDie(mustDie)
+                ;
+
+            TargetSelector contactSelector = new(entity,
+                TargetComparisonConditions.ClosestToSource,
+                TargetSelectorConditions.NotDead,
+                TargetSelectorConditions.NotSource,
+                TargetSelectorConditions.CanTakeDamage,
+                TargetSelectorConditions.HasHealth,
+                TargetSelectorConditions.BelongsToAnyFollowingTeam(new List<Team>(shot.DamagingTeams)),
+                TargetSelectorConditions.WithinRangeFromPoint(shot.ContactRadius, entity.Transform)
+            );
+
+            TargetsSelector aoeDamageTargetSelector = new(entity,
+                TargetSelectorConditions.CanTakeDamage,
+                TargetSelectorConditions.HasHealth,
+                TargetSelectorConditions.NotSource,
+                TargetSelectorConditions.NotDead,
+                TargetSelectorConditions.BelongsToAnyFollowingTeam(new List<Team>(shot.DamagingTeams)),
+                TargetSelectorConditions.WithinRangeFromPoint(entity.AoEDamageRadius.Value, entity.Transform)
+            );
+
+            entity
+                .AddSystem(new ProjectileMovementSystem())
+                .AddSystem(new AwaitingExplosionDelayTriggerSystem(_entitiesLiveContext, contactSelector))
+                .AddSystem(new AwaitingExplosionTimerProcessSystem())
+                .AddSystem(new AwaitingExplosionTriggerSystem())
+                .AddSystem(new DealAoEDamageSystem(aoeDamageTargetSelector, _entitiesLiveContext))
+                ;
+
+            return entity;
+        }
+
+        private void AddExplosiveShootingSystemTo(Entity entity, float shootInterval, float shootDuration)
+        {
+            entity
+                .AddShootCooldownInitialTime(new ReactiveVariable<float>(shootInterval))
+                .AddShootCooldownCurrentTime(new ReactiveVariable<float>(shootInterval))
+                .AddShootProcessInitialTime(new ReactiveVariable<float>(shootDuration))
+                .AddShootProcessCurrentTime()
+                .AddInShootProcess()
+                .AddShootRequest()
+                ;
+        }
+
+        private void AddBrainControlledDeathSystemTo(Entity entity, float destructionDelay)
+        {
+            AddDeathSystemTo(entity, destructionDelay);
+
+            ICompositeCondition mustDie = new CompositeCondition()
+                .Add(new FuncCondition(() => false));
+
+            entity
+                .AddMustDie(mustDie)
+                ;
+        }
+
+        private void AddRotationSystemTo(Entity entity, float rotationSpeed)
+        {
+            entity
+                .AddRotationSpeed(new ReactiveVariable<float>(rotationSpeed))
+                .AddRotationDirection()
+                .AddIsRotationEnabled()
+                ;
+
+            ICompositeCondition canRotate = new CompositeCondition()
+                .Add(new FuncCondition(() => entity.IsRotationEnabled.Value));
+
+            entity
+                .AddCanRotate(canRotate)
+                ;
         }
 
         private void AddHealthSystemTo(Entity entity, float health)
@@ -275,14 +471,14 @@ namespace Runtime.Gameplay.EntitiesCore
                 ;
         }
 
-        private void AddTargetingSystemTo(Entity entity)
+        private void AddTargetingSystemTo(Entity entity, float targetReachDistance = 2f)
         {
             entity
                 .AddTarget()
                 .AddDistanceToTarget()
                 .AddHasTarget()
                 .AddTargetReached()
-                .AddTargetReachDistance(new ReactiveVariable<float>(2f))
+                .AddTargetReachDistance(new ReactiveVariable<float>(targetReachDistance))
                 ;
 
             entity

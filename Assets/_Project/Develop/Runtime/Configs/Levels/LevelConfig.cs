@@ -18,6 +18,8 @@ namespace Runtime.Configs.Levels
         [field: SerializeField] public CurrencyData WinCurrencyData { get; private set; }
         [field: SerializeField] public ImmediateExplosionConfig ImmediateExplosionConfig { get; private set; }
         [field: SerializeField] public MinePlacementConfig MinePlacementConfig { get; private set; }
+        [field: SerializeField] public TurretPlacementConfig TurretPlacementConfig { get; private set; }
+        [field: SerializeField] public ToxicSplashPlacementConfig ToxicSplashPlacementConfig { get; private set; }
 
         public IReadOnlyList<StageConfig> AllStages => _allStages;
     }

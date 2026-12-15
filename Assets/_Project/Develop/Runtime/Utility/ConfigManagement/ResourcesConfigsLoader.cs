@@ -3,6 +3,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Runtime.Configs.Abilities;
 using Runtime.Configs.Levels;
 using Runtime.Configs.Wallet;
 using Runtime.Utility.AssetsLoader;
@@ -20,7 +21,8 @@ namespace Runtime.Utility.ConfigManagement
         {
             { typeof(InitialWalletData), "Configs/Meta/Wallet/InitialWalletData" },
             { typeof(AllLevelsConfigs), "Configs/Gameplay/Levels/AllLevelsConfigs" },
-            { typeof(CurrencyIconConfig), "Configs/Meta/Wallet/CurrencyIconConfig" }
+            { typeof(CurrencyIconConfig), "Configs/Meta/Wallet/CurrencyIconConfig" },
+            { typeof(AllAbilitiesConfigs), "Configs/Gameplay/Abilities/AllAbilitiesConfigs" }
         };
 
         public ResourcesConfigsLoader(ResourcesAssetsLoader resourcesAssetsLoader)

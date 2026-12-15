@@ -1,5 +1,10 @@
 #region
 
+<<<<<<< Updated upstream
+=======
+using Runtime.Configs.Wallet;
+using Runtime.Gameplay.Features.AbilitiesFeature;
+>>>>>>> Stashed changes
 using Runtime.Meta.Statistics;
 using Runtime.Meta.Wallet;
 using Runtime.UI.Gameplay;
@@ -21,16 +26,15 @@ namespace Runtime.Gameplay.States
         private readonly WinLossStatistics _winLossStatistics;
         private readonly GameplayPopupService _gameplayPopupService;
 
-        public WinState(WalletService walletService, PlayerDataProvider playerDataProvider, ICoroutinesPerformer coroutinesPerformer,
-            WinLossStatistics winLossStatistics,
-            GameplaySceneArgs gameplaySceneArgs,
-            GameplayPopupService gameplayPopupService)
+        public WinState(PermanentAbilitiesRunner permanentAbilitiesRunner, WalletService walletService, PlayerDataProvider playerDataProvider,
+            ICoroutinesPerformer coroutinesPerformer, GameplaySceneArgs gameplaySceneArgs, WinLossStatistics winLossStatistics,
+            GameplayPopupService gameplayPopupService) : base(permanentAbilitiesRunner)
         {
             _walletService = walletService;
             _playerDataProvider = playerDataProvider;
             _coroutinesPerformer = coroutinesPerformer;
-            _winLossStatistics = winLossStatistics;
             _gameplaySceneArgs = gameplaySceneArgs;
+            _winLossStatistics = winLossStatistics;
             _gameplayPopupService = gameplayPopupService;
         }
 

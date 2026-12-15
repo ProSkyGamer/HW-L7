@@ -1,5 +1,6 @@
 #region
 
+using Runtime.Gameplay.Features.AbilitiesFeature;
 using Runtime.Meta.Statistics;
 using Runtime.UI.Gameplay;
 using Runtime.Utility.CoroutinesPerformer;
@@ -17,8 +18,9 @@ namespace Runtime.Gameplay.States
         private readonly ICoroutinesPerformer _coroutinesPerformer;
         private readonly GameplayPopupService _gameplayPopupService;
 
-        public LoseState(WinLossStatistics winLossStatistics, PlayerDataProvider playerDataProvider, ICoroutinesPerformer coroutinesPerformer,
-            GameplayPopupService gameplayPopupService)
+        public LoseState(PermanentAbilitiesRunner permanentAbilitiesRunner, WinLossStatistics winLossStatistics,
+            PlayerDataProvider playerDataProvider, ICoroutinesPerformer coroutinesPerformer,
+            GameplayPopupService gameplayPopupService) : base(permanentAbilitiesRunner)
         {
             _winLossStatistics = winLossStatistics;
             _playerDataProvider = playerDataProvider;

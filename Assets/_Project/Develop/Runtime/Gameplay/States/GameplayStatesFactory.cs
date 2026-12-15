@@ -1,10 +1,13 @@
 #region
 
+using Runtime.Gameplay.EntitiesCore;
+using Runtime.Gameplay.Features.AbilitiesFeature;
+using Runtime.Gameplay.Features.AI.States;
 using Runtime.Gameplay.Features.DefensiveBuilding;
 using Runtime.Gameplay.Features.ImmediateExplosionFeature;
-using Runtime.Gameplay.Features.MinesFeature;
 using Runtime.Gameplay.Features.PreparationState;
 using Runtime.Gameplay.Features.StagesFeature;
+using Runtime.Gameplay.Features.UtilityPlacement;
 using Runtime.Infrastructure.DI;
 using Runtime.Meta.Statistics;
 using Runtime.Meta.Wallet;
@@ -72,11 +75,14 @@ namespace Runtime.Gameplay.States
         {
             StageProcessState stageProcessState = CreateStageProcessState();
             PreparationState preparationState = CreatePreparationState();
+            UtilityPlacementPlacementState utilityPlacementState = CreateUtilityPlacementPlacement();
+
+            AIParallelState parallelState = new(preparationState, utilityPlacementState);
 
             GameplayStateMachine coreLoopState = new();
 
             coreLoopState.AddState(stageProcessState);
-            coreLoopState.AddState(preparationState);
+            coreLoopState.AddState(parallelState);
 
             StageProviderService stageProviderService = _container.Resolve<StageProviderService>();
             PreparationTiggerService preparationTiggerService = _container.Resolve<PreparationTiggerService>();
@@ -90,22 +96,39 @@ namespace Runtime.Gameplay.States
                     .Add(new FuncCondition(() => preparationTiggerService.CanContinue))
                 ;
 
-            coreLoopState.AddTransition(stageProcessState, preparationState, stageProcessToPreparationStateCondition);
-            coreLoopState.AddTransition(preparationState, stageProcessState, preparationToStageProcessStateCondition);
+            coreLoopState.AddTransition(stageProcessState, parallelState, stageProcessToPreparationStateCondition);
+            coreLoopState.AddTransition(parallelState, stageProcessState, preparationToStageProcessStateCondition);
 
             return coreLoopState;
         }
 
         public WaitingForGameStartState CreateWaitingForGameStartState(GameplaySceneArgs gameplaySceneArgs)
         {
+<<<<<<< Updated upstream
             return new WaitingForGameStartState(_container.Resolve<PreparationTiggerService>(), _container.Resolve<DefensiveBuildingFactory>(),
                 gameplaySceneArgs.LevelConfig.DefensiveBuildingConfig);
+=======
+            return new WaitingForGameStartState(_container.Resolve<PreparationTriggerService>(), _container.Resolve<DefensiveBuildingFactory>(),
+                gameplaySceneArgs.LevelConfig.DefensiveBuildingConfig,
+                _container.Resolve<PermanentAbilitiesRunner>());
+        }
+
+        public UtilityPlacementPlacementState CreateUtilityPlacementPlacement()
+        {
+            return new UtilityPlacementPlacementState(
+                _container.Resolve<UtilityPlacementSystem>());
+>>>>>>> Stashed changes
         }
 
         public PreparationState CreatePreparationState()
         {
+<<<<<<< Updated upstream
             return new PreparationState(_container.Resolve<PreparationTiggerService>(),
                 _container.Resolve<MinesPlacementSystem>());
+=======
+            return new PreparationState(_container.Resolve<PreparationTriggerService>(),
+                _container.Resolve<EntitiesLiveContext>());
+>>>>>>> Stashed changes
         }
 
         public StageProcessState CreateStageProcessState()
@@ -116,7 +139,8 @@ namespace Runtime.Gameplay.States
 
         public LoseState CreateLoseState()
         {
-            return new LoseState(_container.Resolve<WinLossStatistics>(),
+            return new LoseState(_container.Resolve<PermanentAbilitiesRunner>(),
+                _container.Resolve<WinLossStatistics>(),
                 _container.Resolve<PlayerDataProvider>(),
                 _container.Resolve<ICoroutinesPerformer>(),
                 _container.Resolve<GameplayPopupService>());
@@ -124,11 +148,12 @@ namespace Runtime.Gameplay.States
 
         public WinState CreateWinState(GameplaySceneArgs gameplaySceneArgs)
         {
-            return new WinState(_container.Resolve<WalletService>(),
+            return new WinState(_container.Resolve<PermanentAbilitiesRunner>(),
+                _container.Resolve<WalletService>(),
                 _container.Resolve<PlayerDataProvider>(),
                 _container.Resolve<ICoroutinesPerformer>(),
-                _container.Resolve<WinLossStatistics>(),
                 gameplaySceneArgs,
+                _container.Resolve<WinLossStatistics>(),
                 _container.Resolve<GameplayPopupService>());
         }
     }

@@ -1,10 +1,19 @@
 #region
 
+<<<<<<< Updated upstream
+=======
+using Runtime.Configs.Wallet;
+using Runtime.Gameplay.Features.MinesFeature;
+using Runtime.Gameplay.Features.PreparationState;
+>>>>>>> Stashed changes
 using Runtime.Gameplay.Features.StagesFeature;
+using Runtime.Gameplay.Features.ToxicSplashFeature;
+using Runtime.Gameplay.Features.TurretsFeature;
 using Runtime.Infrastructure.DI;
 using Runtime.Meta.Wallet;
 using Runtime.UI.CommonView;
 using Runtime.UI.Gameplay.ResultPopups;
+using Runtime.Utility.ConfigManagement;
 using Runtime.Utility.CoroutinesPerformer;
 using Runtime.Utility.SceneManagement;
 
@@ -26,7 +35,20 @@ namespace Runtime.UI.Gameplay
             return new GameplayScreenPresenter(view,
                 _container.Resolve<ProjectPresentersFactory>(),
                 _container.Resolve<GameplayPresentersFactory>(),
+<<<<<<< Updated upstream
                 _container.Resolve<WalletService>());
+=======
+                _container.Resolve<WalletService>(),
+                _container.Resolve<PreparationTriggerService>(),
+                _container.Resolve<MinesPlacementSystem>(),
+                _gameplaySceneArgs.LevelConfig.MinePlacementConfig,
+                _container.Resolve<ToxicSplashPlacementSystem>(),
+                _gameplaySceneArgs.LevelConfig.ToxicSplashPlacementConfig,
+                _container.Resolve<TurretsPlacementSystem>(),
+                _gameplaySceneArgs.LevelConfig.TurretPlacementConfig,
+                _container.Resolve<ViewFactory>(),
+                _container.Resolve<ConfigProviderService>().GetConfig<CurrencyIconConfig>());
+>>>>>>> Stashed changes
         }
 
         public TotalWavesPresenter CreateTotalWavesPresenter(IconTextView view)

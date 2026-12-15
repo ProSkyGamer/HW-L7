@@ -20,7 +20,13 @@ MonoBehaviour:
   <WinCurrencyData>k__BackingField:
     <CurrencyType>k__BackingField: 0
     <Amount>k__BackingField: 10
+  - <CurrencyType>k__BackingField: 1
+    <Amount>k__BackingField: 2
   <ImmediateExplosionConfig>k__BackingField: {fileID: 11400000, guid: 2c953c58a344bf64ca88f2654d6904ed,
     type: 2}
   <MinePlacementConfig>k__BackingField: {fileID: 11400000, guid: 642cb7f7bc420aa428c2cc17e2d140cc,
+    type: 2}
+  <TurretPlacementConfig>k__BackingField: {fileID: 11400000, guid: 7fc9bf6001bb0804bb56518e1a2e9d23,
+    type: 2}
+  <ToxicSplashPlacementConfig>k__BackingField: {fileID: 11400000, guid: ddc20a1bde47fe346a8f48c58bcd3c1b,
     type: 2}

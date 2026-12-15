@@ -65,5 +65,10 @@ namespace Runtime.Gameplay.Features.TargetSelection
         }
 
         public static TargetSelectionCondition IsDefensiveBuilding => (source, target) => target.Has<IsDefensiveBuilding>();
+
+        public static TargetSelectionCondition Has<TComponent>() where TComponent : class, IEntityComponent
+        {
+            return (source, target) => target.Has<TComponent>();
+        }
     }
 }

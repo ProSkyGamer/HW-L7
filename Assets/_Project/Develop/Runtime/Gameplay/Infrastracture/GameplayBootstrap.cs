@@ -23,8 +23,6 @@ namespace Runtime.Gameplay.Infrastracture
 
         private GameplaySceneArgs _gameplaySceneArgs;
 
-        private Entity _defensiveBuildingEntity;
-
         public override void ProcessRegistrations(DIContainer c, ISceneArgs args = null)
         {
             _container = c;
@@ -59,9 +57,6 @@ namespace Runtime.Gameplay.Infrastracture
             _aiBrainsContext?.Update(deltaTime);
 
             _gameplayStatesContext?.Update(deltaTime);
-
-            if (Input.GetKeyDown(KeyCode.Space))
-                _defensiveBuildingEntity.DamageRequest?.Invoke(100);
         }
     }
 }

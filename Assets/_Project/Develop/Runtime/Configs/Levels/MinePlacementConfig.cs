@@ -13,5 +13,6 @@ namespace Runtime.Configs.Levels
     {
         [field: SerializeField] public MineConfig MineConfig { get; private set; }
         [field: SerializeField] public CurrencyData Currency { get; private set; }
+        [field: SerializeField] public Sprite Icon { get; private set; }
     }
 }

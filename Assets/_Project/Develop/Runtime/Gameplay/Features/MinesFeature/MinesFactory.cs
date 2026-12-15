@@ -2,6 +2,7 @@
 
 using Runtime.Configs.Entities;
 using Runtime.Gameplay.EntitiesCore;
+using Runtime.Gameplay.Features.AI;
 using Runtime.Infrastructure.DI;
 using UnityEngine;
 
@@ -15,6 +16,7 @@ namespace Runtime.Gameplay.Features.MinesFeature
 
         private readonly EntitiesFactory _entitiesFactory;
         private readonly EntitiesLiveContext _entitiesLiveContext;
+        private readonly BrainsFactory _brainsFactory;
 
         private bool _isOnCooldown;
 
@@ -24,6 +26,7 @@ namespace Runtime.Gameplay.Features.MinesFeature
 
             _entitiesLiveContext = _container.Resolve<EntitiesLiveContext>();
             _entitiesFactory = _container.Resolve<EntitiesFactory>();
+            _brainsFactory = _container.Resolve<BrainsFactory>();
         }
 
         public void CreateMineAt(Vector3 position, MineConfig config)
@@ -33,6 +36,8 @@ namespace Runtime.Gameplay.Features.MinesFeature
 
             Entity explosion = _entitiesFactory.CreateMineEntity(position, config);
             _entitiesLiveContext.RegisterEntity(explosion);
+
+            _brainsFactory.CreateMineBrainsFor(explosion, config);
         }
     }
 }
