@@ -44,7 +44,7 @@ namespace Runtime.UI.WinLossCount
 
         private void CreateWinLossTextViews()
         {
-            DoubleTextView winView = _viewFactory.CreateView<DoubleTextView>(ViewIDs.DoubleTextView);
+            DoubleTextView winView = _viewFactory.CreateView<DoubleTextView>(ViewIDs.DoubleTextView, _listView.transform);
             DoubleTextPresenter<int> winPresenter = _projectPresentersFactory.CreateDoubleTextPresenter(winView, _winLossStatistics.WinCount, "W");
 
             winView.SetNameColor(_winNameColor);
@@ -53,7 +53,7 @@ namespace Runtime.UI.WinLossCount
             _presenters.Add(winPresenter);
             _listView.AddElement(winView);
 
-            DoubleTextView lossView = _viewFactory.CreateView<DoubleTextView>(ViewIDs.DoubleTextView);
+            DoubleTextView lossView = _viewFactory.CreateView<DoubleTextView>(ViewIDs.DoubleTextView, _listView.transform);
             DoubleTextPresenter<int> lossPresenter = _projectPresentersFactory.CreateDoubleTextPresenter(lossView, _winLossStatistics.LoseCount, "L");
 
             lossView.SetNameColor(_lossNameColor);

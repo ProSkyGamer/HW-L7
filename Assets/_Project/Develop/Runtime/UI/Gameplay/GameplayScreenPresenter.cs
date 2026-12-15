@@ -111,7 +111,7 @@ namespace Runtime.UI.Gameplay
 
         private void CreateMinesPlacementButton()
         {
-            _minePlacementButton = _viewFactory.CreateView<ButtonView>(ViewIDs.ButtonView);
+            _minePlacementButton = _viewFactory.CreateView<ButtonView>(ViewIDs.ButtonView, _view.PlacementButtonListView.transform);
 
             _minePlacementButton.SetupVisuals(_currencyIconConfig.GetIcon(_minePlacementConfig.Currency.CurrencyType),
                 _minePlacementConfig.Currency.Amount.ToString(), _minePlacementConfig.Icon);
@@ -149,7 +149,7 @@ namespace Runtime.UI.Gameplay
 
         private void CreateToxicSplashPlacementButton()
         {
-            _toxicSplashPlacementButton = _viewFactory.CreateView<ButtonView>(ViewIDs.ButtonView);
+            _toxicSplashPlacementButton = _viewFactory.CreateView<ButtonView>(ViewIDs.ButtonView, _view.PlacementButtonListView.transform);
 
             Debug.Log($"{_toxicSplashPlacementButton} {_currencyIconConfig} {_toxicSplashPlacementConfig.Currency.CurrencyType}");
 
@@ -191,7 +191,7 @@ namespace Runtime.UI.Gameplay
 
         private void CreateTurretsPlacementButton()
         {
-            _turretPlacementButton = _viewFactory.CreateView<ButtonView>(ViewIDs.ButtonView);
+            _turretPlacementButton = _viewFactory.CreateView<ButtonView>(ViewIDs.ButtonView, _view.PlacementButtonListView.transform);
 
             _turretPlacementButton.SetupVisuals(_currencyIconConfig.GetIcon(_turretPlacementConfig.Currency.CurrencyType),
                 _turretPlacementConfig.Currency.Amount.ToString(), _turretPlacementConfig.Icon);

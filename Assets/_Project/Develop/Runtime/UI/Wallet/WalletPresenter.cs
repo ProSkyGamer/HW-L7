@@ -32,7 +32,7 @@ namespace Runtime.UI.Wallet
         {
             foreach (CurrencyTypes availableCurrency in _walletService.AvailableCurrencies)
             {
-                IconTextView currencyView = _viewFactory.CreateView<IconTextView>(ViewIDs.CurrencyView);
+                IconTextView currencyView = _viewFactory.CreateView<IconTextView>(ViewIDs.CurrencyView, _listView.transform);
 
                 _listView.AddElement(currencyView);
 

@@ -37,7 +37,7 @@ namespace Runtime.UI.AbilitiesShop
 
             foreach (AbilityConfig ability in _abilitiesService.AllAbilities)
             {
-                AbilityShopItemView itemView = _viewFactory.CreateView<AbilityShopItemView>(ViewIDs.AbilityShopItemView);
+                AbilityShopItemView itemView = _viewFactory.CreateView<AbilityShopItemView>(ViewIDs.AbilityShopItemView, _view.ItemsList.transform);
                 _view.ItemsList.AddElement(itemView);
 
                 AbilityShopItemPresenter itemPresenter = _presentersFactory.CreateAbilityShopItemPresenter(itemView, ability);

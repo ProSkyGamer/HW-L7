@@ -17,13 +17,13 @@ MonoBehaviour:
     <EnemyConfig>k__BackingField: {fileID: 11400000, guid: c62693d031538f1438222a53dd70284a,
       type: 2}
   - <DistanceFromDefensiveBuilding>k__BackingField: 10
-    <EnemyConfig>k__BackingField: {fileID: 11400000, guid: c62693d031538f1438222a53dd70284a,
+    <EnemyConfig>k__BackingField: {fileID: 11400000, guid: d8dcc155bdd185e40b28da634e58c158,
       type: 2}
   - <DistanceFromDefensiveBuilding>k__BackingField: 10
     <EnemyConfig>k__BackingField: {fileID: 11400000, guid: c62693d031538f1438222a53dd70284a,
       type: 2}
   - <DistanceFromDefensiveBuilding>k__BackingField: 10
-    <EnemyConfig>k__BackingField: {fileID: 11400000, guid: c62693d031538f1438222a53dd70284a,
+    <EnemyConfig>k__BackingField: {fileID: 11400000, guid: d8dcc155bdd185e40b28da634e58c158,
       type: 2}
   - <DistanceFromDefensiveBuilding>k__BackingField: 10
     <EnemyConfig>k__BackingField: {fileID: 11400000, guid: c62693d031538f1438222a53dd70284a,
