@@ -1,18 +1,34 @@
 #region
 
+#region
+
+#region
+
+using System;
 using System.Collections.Generic;
-<<<<<<< Updated upstream
-=======
+
+#endregion
+
+#region
+
 using Runtime.Configs.Levels;
 using Runtime.Configs.Wallet;
 using Runtime.Gameplay.Features.MinesFeature;
 using Runtime.Gameplay.Features.PreparationState;
 using Runtime.Gameplay.Features.ToxicSplashFeature;
 using Runtime.Gameplay.Features.TurretsFeature;
->>>>>>> Stashed changes
+
+#endregion
+
+#region
+
 using Runtime.Meta.Wallet;
 using Runtime.UI.Core;
 using Runtime.UI.Wallet;
+
+#endregion
+
+#endregion
 
 #endregion
 
@@ -24,10 +40,9 @@ namespace Runtime.UI.Gameplay
         private readonly ViewFactory _viewFactory;
         private readonly ProjectPresentersFactory _projectPresentersFactory;
         private readonly GameplayPresentersFactory _gameplayPresentersFactory;
+
         private readonly WalletService _walletService;
-<<<<<<< Updated upstream
-=======
-        private readonly PreparationTriggerService _preparationTriggerService;
+        private readonly PreparationTiggerService _preparationTriggerService;
         private readonly MinesPlacementSystem _minesPlacementSystem;
         private readonly MinePlacementConfig _minePlacementConfig;
         private readonly ToxicSplashPlacementSystem _toxicSplashPlacementSystem;
@@ -39,26 +54,21 @@ namespace Runtime.UI.Gameplay
         private ButtonView _minePlacementButton;
         private ButtonView _turretPlacementButton;
         private ButtonView _toxicSplashPlacementButton;
->>>>>>> Stashed changes
 
         private readonly List<IPresenter> _presenters = new();
 
+        private readonly List<IDisposable> _disposables = new();
+
         public GameplayScreenPresenter(GameplayScreenView view, ProjectPresentersFactory projectPresentersFactory,
-<<<<<<< Updated upstream
-            GameplayPresentersFactory gameplayPresentersFactory, WalletService walletService)
-=======
-            GameplayPresentersFactory gameplayPresentersFactory, WalletService walletService, PreparationTriggerService preparationTriggerService,
+            GameplayPresentersFactory gameplayPresentersFactory, WalletService walletService, PreparationTiggerService preparationTriggerService,
             MinesPlacementSystem minesPlacementSystem, MinePlacementConfig minePlacementConfig, ToxicSplashPlacementSystem toxicSplashPlacementSystem,
             ToxicSplashPlacementConfig toxicSplashPlacementConfig, TurretsPlacementSystem turretsPlacementSystem,
             TurretPlacementConfig turretPlacementConfig, ViewFactory viewFactory, CurrencyIconConfig currencyIconConfig)
->>>>>>> Stashed changes
         {
             _view = view;
             _projectPresentersFactory = projectPresentersFactory;
             _gameplayPresentersFactory = gameplayPresentersFactory;
             _walletService = walletService;
-<<<<<<< Updated upstream
-=======
             _preparationTriggerService = preparationTriggerService;
             _minesPlacementSystem = minesPlacementSystem;
             _minePlacementConfig = minePlacementConfig;
@@ -68,7 +78,6 @@ namespace Runtime.UI.Gameplay
             _turretPlacementConfig = turretPlacementConfig;
             _viewFactory = viewFactory;
             _currencyIconConfig = currencyIconConfig;
->>>>>>> Stashed changes
         }
 
         public void Initialize()
@@ -80,13 +89,10 @@ namespace Runtime.UI.Gameplay
             {
                 presenter.Initialize();
             }
-<<<<<<< Updated upstream
-=======
 
             _view.StartNextWaveButtonPressed += OnStartNextWaveButtonPressed;
-            _view.PlacementMinesButtonPressed += OnPlacementMinesButtonPressed;
 
-            IDisposable isTriggeredSubscription = _preparationTriggerService.IsTriggered.Subscribe(OnIsTriggeredChanged);
+            IDisposable isTriggeredSubscription = _preparationTriggerService.I.Subscribe(OnIsTriggeredChanged);
             _view.ChangeNextWaveButtonVisibility(_preparationTriggerService.IsTriggered.Value);
             _disposables.Add(isTriggeredSubscription);
 
@@ -256,7 +262,6 @@ namespace Runtime.UI.Gameplay
         private void OnIsTriggeredChanged(bool arg1, bool isTriggered)
         {
             _view.ChangeNextWaveButtonVisibility(isTriggered);
->>>>>>> Stashed changes
         }
 
         private void CreateCurrentWavesView()
@@ -275,8 +280,6 @@ namespace Runtime.UI.Gameplay
 
         public void Dispose()
         {
-<<<<<<< Updated upstream
-=======
             _view.StartNextWaveButtonPressed -= OnStartNextWaveButtonPressed;
 
             _minePlacementButton.ButtonClicked -= MinePlacementButtonOnButtonClicked;
@@ -287,7 +290,6 @@ namespace Runtime.UI.Gameplay
             {
                 disposable.Dispose();
             }
->>>>>>> Stashed changes
         }
     }
 }

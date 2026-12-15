@@ -17,18 +17,12 @@ MonoBehaviour:
   _allStages:
   - {fileID: 11400000, guid: 65c7d70520a26ccf981f765a7d6890b8, type: 2}
   - {fileID: 11400000, guid: 65c7d70520a26ccf981f765a7d6890b8, type: 2}
-<<<<<<< Updated upstream
-  <WinCurrencyData>k__BackingField:
-    <CurrencyType>k__BackingField: 0
-    <Amount>k__BackingField: 10
-=======
   - {fileID: 11400000, guid: 65c7d70520a26ccf981f765a7d6890b8, type: 2}
   _winCurrencyData:
   - <CurrencyType>k__BackingField: 0
     <Amount>k__BackingField: 15
   - <CurrencyType>k__BackingField: 1
     <Amount>k__BackingField: 3
->>>>>>> Stashed changes
   <ImmediateExplosionConfig>k__BackingField: {fileID: 11400000, guid: 2c953c58a344bf64ca88f2654d6904ed,
     type: 2}
   <MinePlacementConfig>k__BackingField: {fileID: 11400000, guid: 642cb7f7bc420aa428c2cc17e2d140cc,

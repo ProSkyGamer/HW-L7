@@ -3,6 +3,7 @@
 using Runtime.UI.CommonView;
 using Runtime.UI.Core;
 using UnityEngine;
+using UnityEngine.UI;
 
 #endregion
 
@@ -12,8 +13,6 @@ namespace Runtime.UI.Gameplay
     {
         [field: SerializeField] public IconTextView WavesCountView { get; private set; }
         [field: SerializeField] public IconTextView GoldCountView { get; private set; }
-<<<<<<< Updated upstream
-=======
         [field: SerializeField] public DoubleIconTextView GameplayStageStatus { get; private set; }
         [SerializeField] private Button _startNextWaveButton;
         [field: SerializeField] public ButtonViewElementsListView PlacementButtonListView { get; private set; }
@@ -42,6 +41,5 @@ namespace Runtime.UI.Gameplay
         {
             _startNextWaveButton.onClick.RemoveListener(OnStartNextWaveButtonPressed);
         }
->>>>>>> Stashed changes
     }
 }

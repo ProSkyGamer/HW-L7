@@ -17,8 +17,8 @@ MonoBehaviour:
   _allStages:
   - {fileID: 11400000, guid: 65c7d70520a26ccf981f765a7d6890b8, type: 2}
   - {fileID: 11400000, guid: 65c7d70520a26ccf981f765a7d6890b8, type: 2}
-  <WinCurrencyData>k__BackingField:
-    <CurrencyType>k__BackingField: 0
+  _winCurrencyData:
+  - <CurrencyType>k__BackingField: 0
     <Amount>k__BackingField: 10
   - <CurrencyType>k__BackingField: 1
     <Amount>k__BackingField: 2

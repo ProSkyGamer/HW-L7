@@ -4,6 +4,7 @@ using System;
 using Runtime.Configs.Levels;
 using Runtime.Configs.Wallet;
 using Runtime.Meta.Wallet;
+using Runtime.Utilities.Reactive;
 using Runtime.Utility.Input;
 using UnityEngine;
 
@@ -19,9 +20,6 @@ namespace Runtime.Gameplay.Features.MinesFeature
         private readonly MinePlacementConfig _minePlacementConfig;
         private readonly WalletService _walletService;
 
-<<<<<<< Updated upstream
-        public MinesPlacementSystem(IInput input, MinesFactory minesFactory, MinePlacementConfig minePlacementConfig, WalletService walletService)
-=======
         private readonly ReactiveVariable<bool> _isInPlacementState = new();
         private readonly ReactiveVariable<bool> _canBeActivated = new();
 
@@ -34,14 +32,13 @@ namespace Runtime.Gameplay.Features.MinesFeature
 
         public MinesPlacementSystem(IInput input, MinesFactory minesFactory, MinePlacementConfig minePlacementConfig, WalletService walletService,
             LayerMask castingLayerMask)
->>>>>>> Stashed changes
+
         {
             _input = input;
             _minesFactory = minesFactory;
             _minePlacementConfig = minePlacementConfig;
             _walletService = walletService;
-<<<<<<< Updated upstream
-=======
+
             _castingLayerMask = castingLayerMask;
         }
 
@@ -72,7 +69,6 @@ namespace Runtime.Gameplay.Features.MinesFeature
                 return;
 
             _isInPlacementState.Value = newState;
->>>>>>> Stashed changes
         }
 
         public void Update(float deltaTime)

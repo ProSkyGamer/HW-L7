@@ -13,37 +13,24 @@ namespace Runtime.Gameplay.States
 {
     public class PreparationState : State, IUpdatableState
     {
-<<<<<<< Updated upstream
-        private readonly PreparationTiggerService _preparationTiggerService;
-        private readonly MinesPlacementSystem _minesPlacementSystem;
-
-        public PreparationState(PreparationTiggerService preparationTiggerService, MinesPlacementSystem minesPlacementSystem)
-        {
-            _preparationTiggerService = preparationTiggerService;
-            _minesPlacementSystem = minesPlacementSystem;
-=======
-        private readonly PreparationTriggerService _preparationTriggerService;
+        private readonly PreparationTiggerService _preparationTriggerService;
         private readonly EntitiesLiveContext _entitiesLiveContext;
         private readonly TargetsSelector _waveComponentsSelector;
 
-        public PreparationState(PreparationTriggerService preparationTriggerService, EntitiesLiveContext entitiesLiveContext)
+        public PreparationState(PreparationTiggerService preparationTriggerService, EntitiesLiveContext entitiesLiveContext)
         {
             _preparationTriggerService = preparationTriggerService;
             _entitiesLiveContext = entitiesLiveContext;
 
             _waveComponentsSelector = new TargetsSelector(null,
                 TargetSelectorConditions.Has<WavesLifetimeCurrentTime>());
->>>>>>> Stashed changes
         }
 
         public override void Enter()
         {
             base.Enter();
 
-<<<<<<< Updated upstream
-            _preparationTiggerService.Trigger();
-=======
-            _preparationTriggerService.StartPreparationState();
+            _preparationTriggerService.Trigger();
 
             List<Entity> waveLifetimeEntities = _waveComponentsSelector.SelectTargetsFrom(_entitiesLiveContext.Entities);
 
@@ -51,27 +38,17 @@ namespace Runtime.Gameplay.States
             {
                 entity.WavesLifetimeCurrentTime.Value += 1;
             }
->>>>>>> Stashed changes
         }
 
         public void Update(float deltaTime)
         {
-<<<<<<< Updated upstream
-            _preparationTiggerService.Update(deltaTime);
-            _minesPlacementSystem.Update(deltaTime);
-=======
->>>>>>> Stashed changes
         }
 
         public override void Exit()
         {
             base.Exit();
 
-<<<<<<< Updated upstream
-            _preparationTiggerService.Reset();
-=======
             _preparationTriggerService.Reset();
->>>>>>> Stashed changes
         }
     }
 }

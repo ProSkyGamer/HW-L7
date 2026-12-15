@@ -104,11 +104,7 @@ namespace Runtime.Gameplay.States
 
         public WaitingForGameStartState CreateWaitingForGameStartState(GameplaySceneArgs gameplaySceneArgs)
         {
-<<<<<<< Updated upstream
             return new WaitingForGameStartState(_container.Resolve<PreparationTiggerService>(), _container.Resolve<DefensiveBuildingFactory>(),
-                gameplaySceneArgs.LevelConfig.DefensiveBuildingConfig);
-=======
-            return new WaitingForGameStartState(_container.Resolve<PreparationTriggerService>(), _container.Resolve<DefensiveBuildingFactory>(),
                 gameplaySceneArgs.LevelConfig.DefensiveBuildingConfig,
                 _container.Resolve<PermanentAbilitiesRunner>());
         }
@@ -117,18 +113,12 @@ namespace Runtime.Gameplay.States
         {
             return new UtilityPlacementPlacementState(
                 _container.Resolve<UtilityPlacementSystem>());
->>>>>>> Stashed changes
         }
 
         public PreparationState CreatePreparationState()
         {
-<<<<<<< Updated upstream
             return new PreparationState(_container.Resolve<PreparationTiggerService>(),
-                _container.Resolve<MinesPlacementSystem>());
-=======
-            return new PreparationState(_container.Resolve<PreparationTriggerService>(),
                 _container.Resolve<EntitiesLiveContext>());
->>>>>>> Stashed changes
         }
 
         public StageProcessState CreateStageProcessState()

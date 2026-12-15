@@ -17,15 +17,10 @@ namespace Runtime.Gameplay.States
         private readonly DefensiveBuildingConfig _defensiveBuildingConfig;
         private readonly PermanentAbilitiesRunner _permanentAbilitiesRunner;
 
-<<<<<<< Updated upstream
-        public WaitingForGameStartState(PreparationTiggerService preparationTiggerService, DefensiveBuildingFactory defensiveBuildingFactory,
-            DefensiveBuildingConfig defensiveBuildingConfig)
-=======
-        public WaitingForGameStartState(PreparationTriggerService preparationTriggerService, DefensiveBuildingFactory defensiveBuildingFactory,
+        public WaitingForGameStartState(PreparationTiggerService preparationTriggerService, DefensiveBuildingFactory defensiveBuildingFactory,
             DefensiveBuildingConfig defensiveBuildingConfig, PermanentAbilitiesRunner permanentAbilitiesRunner)
->>>>>>> Stashed changes
         {
-            _preparationTiggerService = preparationTiggerService;
+            _preparationTiggerService = preparationTriggerService;
             _defensiveBuildingFactory = defensiveBuildingFactory;
             _defensiveBuildingConfig = defensiveBuildingConfig;
             _permanentAbilitiesRunner = permanentAbilitiesRunner;
@@ -36,13 +31,10 @@ namespace Runtime.Gameplay.States
             base.Enter();
 
             _defensiveBuildingFactory.CreateAt(_defensiveBuildingConfig);
-<<<<<<< Updated upstream
+
             _preparationTiggerService.Trigger();
-=======
-            _preparationTriggerService.StartPreparationState();
 
             _permanentAbilitiesRunner.Start();
->>>>>>> Stashed changes
         }
 
         public void Update(float deltaTime)

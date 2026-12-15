@@ -14,13 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _currencyIconConfigs:
   - <CurrencyType>k__BackingField: 0
-<<<<<<< Updated upstream
-    <Icon>k__BackingField: {fileID: 10907, guid: 0000000000000000f000000000000000,
-      type: 0}
-=======
     <Icon>k__BackingField: {fileID: 21300000, guid: 609b0789b2cbf4ac7855ebf7bea37c69,
       type: 3}
   - <CurrencyType>k__BackingField: 1
     <Icon>k__BackingField: {fileID: 21300000, guid: 824864350bf3741f7be2481540fd15d2,
       type: 3}
->>>>>>> Stashed changes

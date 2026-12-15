@@ -16,10 +16,6 @@ MonoBehaviour:
     type: 2}
   <Currency>k__BackingField:
     <CurrencyType>k__BackingField: 0
-<<<<<<< Updated upstream:Assets/_Project/Resources/Configs/Gameplay/MinePlacementConfig.asset
-    <Amount>k__BackingField: 0
-=======
     <Amount>k__BackingField: 1
   <Icon>k__BackingField: {fileID: 21300000, guid: bf22e51e43b774a3bb8f4bdc3337611e,
     type: 3}
->>>>>>> Stashed changes:Assets/_Project/Resources/Configs/Gameplay/UtilityPlacement/MinePlacementConfig.asset

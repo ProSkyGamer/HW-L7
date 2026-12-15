@@ -1,10 +1,6 @@
 #region
 
-<<<<<<< Updated upstream
-=======
-using Runtime.Configs.Wallet;
 using Runtime.Gameplay.Features.AbilitiesFeature;
->>>>>>> Stashed changes
 using Runtime.Meta.Statistics;
 using Runtime.Meta.Wallet;
 using Runtime.UI.Gameplay;

@@ -1,10 +1,7 @@
 ﻿#region
 
-<<<<<<< Updated upstream
-=======
 using System;
 using Runtime.Configs.Entities;
->>>>>>> Stashed changes
 using Runtime.Gameplay.EntitiesCore;
 using Runtime.Gameplay.Features.AI;
 using Runtime.Gameplay.Features.Teams;
@@ -33,9 +30,6 @@ namespace Runtime.Gameplay.Features.Enemy
             _brainsFactory = container.Resolve<BrainsFactory>();
         }
 
-<<<<<<< Updated upstream
-        public Entity CreateAround(Vector3 point, float distance)
-=======
         public Entity CreateAround(Vector3 point, float distance, EntityConfig enemyConfig)
         {
             switch (enemyConfig)
@@ -52,10 +46,9 @@ namespace Runtime.Gameplay.Features.Enemy
         }
 
         private Entity CreateMeleeAround(Vector3 point, float distance, EnemyConfig enemyConfig)
->>>>>>> Stashed changes
         {
-            Vector3 spawnPosition = GetRandomPositionAround(point, distance);
-            Entity enemy = _entitiesFactory.CreateEnemyEntity(spawnPosition);
+            Vector3 spawnPosition = RandomPositionOnCircle(point, distance);
+            Entity enemy = _entitiesFactory.CreateEnemyEntity(spawnPosition, enemyConfig);
 
             enemy
                 .AddIsEnemy()
@@ -68,9 +61,6 @@ namespace Runtime.Gameplay.Features.Enemy
             return enemy;
         }
 
-<<<<<<< Updated upstream
-        private Vector3 GetRandomPositionAround(Vector3 point, float distance)
-=======
         private Entity CreateRangedAround(Vector3 point, float distance, RangedEnemyConfig rangedEnemyConfig)
         {
             Vector3 spawnPosition = RandomPositionOnCircle(point, distance);
@@ -88,11 +78,10 @@ namespace Runtime.Gameplay.Features.Enemy
         }
 
         private Vector3 RandomPositionOnCircle(Vector3 center, float radius)
->>>>>>> Stashed changes
         {
-            Vector2 offset = Random.insideUnitCircle * distance;
+            float angle = Random.Range(0f, Mathf.PI * 2f);
 
-            return point + new Vector3(offset.x, 0f, offset.y);
+            return center + new Vector3(Mathf.Cos(angle), 0f, Mathf.Sin(angle)) * radius;
         }
     }
 }

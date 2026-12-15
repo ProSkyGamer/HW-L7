@@ -1,9 +1,5 @@
 %YAML 1.1
 %TAG !u! tag:unity3d.com,2011:
-<<<<<<< Updated upstream
---- !u!1 &4605429570273815574
-GameObject:
-=======
 --- !u!1001 &3025014051592132613
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -157,7 +153,6 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6543250642825603747
 PrefabInstance:
->>>>>>> Stashed changes
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -308,9 +303,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 2418857118441019281, guid: 446379eb71bacb567998fe9d973f5d3c,
         type: 3}
       insertIndex: -1
-<<<<<<< Updated upstream
-      addedObject: {fileID: 2006353173061407498}
-=======
       addedObject: {fileID: 7619725928997373225}
     - targetCorrespondingSourceObject: {fileID: 2418857118441019281, guid: 446379eb71bacb567998fe9d973f5d3c,
         type: 3}
@@ -320,7 +312,6 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 7677115675122818739}
->>>>>>> Stashed changes
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5085625667670971533, guid: 446379eb71bacb567998fe9d973f5d3c,
         type: 3}
@@ -330,8 +321,6 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 973082146922947633}
-<<<<<<< Updated upstream
-=======
     - targetCorrespondingSourceObject: {fileID: 5085625667670971533, guid: 446379eb71bacb567998fe9d973f5d3c,
         type: 3}
       insertIndex: -1
@@ -340,7 +329,6 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 8966980341118210469}
->>>>>>> Stashed changes
   m_SourcePrefab: {fileID: 100100000, guid: 446379eb71bacb567998fe9d973f5d3c, type: 3}
 --- !u!1 &1989606511484174627 stripped
 GameObject:
@@ -384,8 +372,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 0.76, z: 0}
-<<<<<<< Updated upstream
-=======
 --- !u!114 &3475729231087560485
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -413,7 +399,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _healthSlider: {fileID: 3512403173274560951}
->>>>>>> Stashed changes
 --- !u!4 &8979830997061763647 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2418857118441019281, guid: 446379eb71bacb567998fe9d973f5d3c,
