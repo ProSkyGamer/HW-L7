@@ -18,9 +18,19 @@ namespace Runtime.UI.CommonView
             _nameText.text = name;
         }
 
+        public void SetNameColor(Color color)
+        {
+            _nameText.color = color;
+        }
+
         public void SetValue(string value)
         {
             _valueText.text = value;
+        }
+
+        public void SetValueColor(Color color)
+        {
+            _valueText.color = color;
         }
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d06a7b5360224a92bb008a2bb65a91bf, type: 3}
   m_Name: MineConfig
   m_EditorClassIdentifier: 
-  <ExplosionRadius>k__BackingField: 30
+  <ExplosionRadius>k__BackingField: 5
   <ActivationRadius>k__BackingField: 3
   <ExplosionDamage>k__BackingField: 100
   _damagingTeams: 01000000

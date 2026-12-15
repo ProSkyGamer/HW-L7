@@ -15,7 +15,8 @@ namespace Runtime.Configs.Levels
     {
         [field: SerializeField] public DefensiveBuildingConfig DefensiveBuildingConfig { get; private set; }
         [SerializeField] private List<StageConfig> _allStages;
-        [field: SerializeField] public CurrencyData WinCurrencyData { get; private set; }
+        [SerializeField] private List<CurrencyData> _winCurrencyData;
+        public IReadOnlyList<CurrencyData> WinCurrencyData => _winCurrencyData;
         [field: SerializeField] public ImmediateExplosionConfig ImmediateExplosionConfig { get; private set; }
         [field: SerializeField] public MinePlacementConfig MinePlacementConfig { get; private set; }
         [field: SerializeField] public TurretPlacementConfig TurretPlacementConfig { get; private set; }

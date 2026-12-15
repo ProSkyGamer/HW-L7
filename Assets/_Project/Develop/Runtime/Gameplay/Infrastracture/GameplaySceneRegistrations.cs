@@ -125,9 +125,9 @@ namespace Runtime.Gameplay.Infrastracture
             return new GameplayStatesFactory(c, _gameplaySceneArgs);
         }
 
-        private static PreparationTiggerService CreatePreparationTiggerService(DIContainer c)
+        private static PreparationTriggerService CreatePreparationTiggerService(DIContainer c)
         {
-            return new PreparationTiggerService();
+            return new PreparationTriggerService();
         }
 
         private static StageProviderService CreateStageProviderService(DIContainer c)
@@ -164,7 +164,7 @@ namespace Runtime.Gameplay.Infrastracture
         private static MinesPlacementSystem CreateMinesPlacementSystem(DIContainer c)
         {
             return new MinesPlacementSystem(c.Resolve<IInput>(), c.Resolve<MinesFactory>(), _gameplaySceneArgs.LevelConfig.MinePlacementConfig,
-                c.Resolve<WalletService>());
+                c.Resolve<WalletService>(), Layers.GroundLayerMask);
         }
 
         private static GameplayPopupService CreateGameplayPopupService(DIContainer c)
@@ -205,7 +205,7 @@ namespace Runtime.Gameplay.Infrastracture
 
         private static GameplayPresentersFactory CreateGameplayPresentersFactory(DIContainer c)
         {
-            return new GameplayPresentersFactory(c);
+            return new GameplayPresentersFactory(c, _gameplaySceneArgs);
         }
 
         private static ToxicSplashPlacementSystem CreateToxicSplashPlacementSystem(DIContainer c)

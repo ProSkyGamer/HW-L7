@@ -1,6 +1,10 @@
 #region
 
 using System;
+using System.Collections;
+using DG.Tweening;
+using Runtime.Utility.CoroutinesPerformer;
+using UnityEngine;
 
 #endregion
 
@@ -10,7 +14,15 @@ namespace Runtime.UI.Core
     {
         public event Action<PopupPresenterBase> CloseRequested;
 
+        private readonly ICoroutinesPerformer _coroutinesPerformer;
+        private Coroutine _process;
+
         protected abstract PopupViewBase View { get; }
+
+        protected PopupPresenterBase(ICoroutinesPerformer coroutinesPerformer)
+        {
+            _coroutinesPerformer = coroutinesPerformer;
+        }
 
         public virtual void Initialize()
         {
@@ -18,22 +30,42 @@ namespace Runtime.UI.Core
 
         public void Show()
         {
+            KillProcess();
+
+            _process = _coroutinesPerformer.StartPerform(ProcessShow());
+        }
+
+        public void Hide(Action callback = null)
+        {
+            KillProcess();
+
+            _process = _coroutinesPerformer.StartPerform(ProcessHide(callback));
+        }
+
+        private IEnumerator ProcessShow()
+        {
             OnPreShow();
 
-            View.Show();
+            yield return View.Show().WaitForCompletion();
 
             OnPostShow();
         }
 
-        public void Hide(Action callback)
+        private IEnumerator ProcessHide(Action callback = null)
         {
             OnPreHide();
 
-            View.Hide();
+            yield return View.Hide().WaitForCompletion();
 
             OnPostHide();
 
             callback?.Invoke();
+        }
+
+        private void KillProcess()
+        {
+            if (_process != null)
+                _coroutinesPerformer.StopPerform(_process);
         }
 
         protected virtual void OnPreShow()
@@ -58,6 +90,8 @@ namespace Runtime.UI.Core
         public virtual void Dispose()
         {
             View.CloseRequested -= OnCloseRequested;
+
+            KillProcess();
         }
     }
 }

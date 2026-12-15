@@ -448,6 +448,30 @@ namespace Runtime.Gameplay.EntitiesCore
 			return AddComponent<Runtime.Gameplay.Features.MovementFeature.IsMovementEnabled>(new Runtime.Gameplay.Features.MovementFeature.IsMovementEnabled() {Value = value});
 		}
 
+		public Runtime.Gameplay.Features.MovementFeature.IsMoving IsMovingC => GetComponent<Runtime.Gameplay.Features.MovementFeature.IsMoving>();
+
+		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsMoving => IsMovingC.Value;
+
+		public bool TryGetIsMoving(out Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			bool result = TryGetComponent(out Runtime.Gameplay.Features.MovementFeature.IsMoving component);
+			 if(result)
+				value = component.Value;
+			else
+				value = default(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>);
+			return result;
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsMoving()
+		{
+			return AddComponent<Runtime.Gameplay.Features.MovementFeature.IsMoving>(new Runtime.Gameplay.Features.MovementFeature.IsMoving() { Value = new Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean>() }); 
+		}
+
+		public Runtime.Gameplay.EntitiesCore.Entity AddIsMoving(Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> value)
+		{
+			return AddComponent<Runtime.Gameplay.Features.MovementFeature.IsMoving>(new Runtime.Gameplay.Features.MovementFeature.IsMoving() {Value = value});
+		}
+
 		public Runtime.Gameplay.Features.MovementFeature.IsRotationEnabled IsRotationEnabledC => GetComponent<Runtime.Gameplay.Features.MovementFeature.IsRotationEnabled>();
 
 		public Runtime.Utilities.Reactive.ReactiveVariable<System.Boolean> IsRotationEnabled => IsRotationEnabledC.Value;

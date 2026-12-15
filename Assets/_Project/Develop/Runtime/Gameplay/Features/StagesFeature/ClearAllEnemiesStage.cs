@@ -30,6 +30,8 @@ namespace Runtime.Gameplay.Features.StagesFeature
         private bool _inProcess;
         private bool _isSpawnFinished;
 
+        private Coroutine _coroutine;
+
         public IReadonlyEvent Completed => _completed;
 
         public ClearAllEnemiesStage(ClearAllEnemiesStageConfig config, ICoroutinesPerformer coroutinesPerformer, EnemiesFactory enemiesFactory,
@@ -44,7 +46,7 @@ namespace Runtime.Gameplay.Features.StagesFeature
 
         public void Start()
         {
-            _coroutinesPerformer.StartPerform(ProcessEnemiesSpawn(_config));
+            _coroutine = _coroutinesPerformer.StartPerform(ProcessEnemiesSpawn(_config));
 
             _inProcess = true;
         }
@@ -74,7 +76,8 @@ namespace Runtime.Gameplay.Features.StagesFeature
 
         private void SpawnEnemy(SingleEnemyConfig enemyItemConfig, Vector3 aroundPosition)
         {
-            Entity spawnedEnemy = _enemiesFactory.CreateAround(aroundPosition, enemyItemConfig.DistanceFromDefensiveBuilding);
+            Entity spawnedEnemy =
+                _enemiesFactory.CreateAround(aroundPosition, enemyItemConfig.DistanceFromDefensiveBuilding, enemyItemConfig.EnemyConfig);
 
             IDisposable enemySubscription = spawnedEnemy.IsDead.Subscribe((oldValue, isDead) =>
             {
@@ -106,6 +109,9 @@ namespace Runtime.Gameplay.Features.StagesFeature
 
         public void Cleanup()
         {
+            if (_coroutine != null)
+                _coroutinesPerformer.StopPerform(_coroutine);
+
             foreach (Entity entity in _enemyToDisposable.Keys)
             {
                 _enemyToDisposable[entity].Dispose();

@@ -1,6 +1,6 @@
 #region
 
-using Runtime.Gameplay.Features.AbilitiesFeature;
+using Runtime.Configs.Wallet;
 using Runtime.Meta.Statistics;
 using Runtime.Meta.Wallet;
 using Runtime.UI.Gameplay;
@@ -22,15 +22,16 @@ namespace Runtime.Gameplay.States
         private readonly WinLossStatistics _winLossStatistics;
         private readonly GameplayPopupService _gameplayPopupService;
 
-        public WinState(PermanentAbilitiesRunner permanentAbilitiesRunner, WalletService walletService, PlayerDataProvider playerDataProvider,
-            ICoroutinesPerformer coroutinesPerformer, GameplaySceneArgs gameplaySceneArgs, WinLossStatistics winLossStatistics,
-            GameplayPopupService gameplayPopupService) : base(permanentAbilitiesRunner)
+        public WinState(WalletService walletService, PlayerDataProvider playerDataProvider, ICoroutinesPerformer coroutinesPerformer,
+            WinLossStatistics winLossStatistics,
+            GameplaySceneArgs gameplaySceneArgs,
+            GameplayPopupService gameplayPopupService)
         {
             _walletService = walletService;
             _playerDataProvider = playerDataProvider;
             _coroutinesPerformer = coroutinesPerformer;
-            _gameplaySceneArgs = gameplaySceneArgs;
             _winLossStatistics = winLossStatistics;
+            _gameplaySceneArgs = gameplaySceneArgs;
             _gameplayPopupService = gameplayPopupService;
         }
 
@@ -40,8 +41,11 @@ namespace Runtime.Gameplay.States
 
             _winLossStatistics.AddWin();
 
-            _walletService.AddCurrency(_gameplaySceneArgs.LevelConfig.WinCurrencyData.CurrencyType,
-                _gameplaySceneArgs.LevelConfig.WinCurrencyData.Amount);
+            foreach (CurrencyData currencyData in _gameplaySceneArgs.LevelConfig.WinCurrencyData)
+            {
+                _walletService.AddCurrency(currencyData.CurrencyType,
+                    currencyData.Amount);
+            }
 
             _coroutinesPerformer.StartPerform(_playerDataProvider.SaveAsync());
 

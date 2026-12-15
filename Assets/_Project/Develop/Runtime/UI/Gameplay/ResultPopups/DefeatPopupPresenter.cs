@@ -19,7 +19,7 @@ namespace Runtime.UI.Gameplay.ResultPopups
         protected override PopupViewBase View => _defeatPopupView;
 
         public DefeatPopupPresenter(ICoroutinesPerformer coroutinesPerformer, DefeatPopupView defeatPopupView,
-            SceneSwitcherService sceneSwitcherService)
+            SceneSwitcherService sceneSwitcherService) : base(coroutinesPerformer)
         {
             _coroutinesPerformer = coroutinesPerformer;
             _defeatPopupView = defeatPopupView;

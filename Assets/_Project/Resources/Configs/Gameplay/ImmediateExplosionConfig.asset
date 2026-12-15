@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 38b77c1773d94bd9ad02ecfc27005455, type: 3}
   m_Name: ImmediateExplosionConfig
   m_EditorClassIdentifier: 
-  <Damage>k__BackingField: 200
+  <Damage>k__BackingField: 50
   <Radius>k__BackingField: 5
   <Cooldown>k__BackingField: 0.2
   _damagingTeams: 01000000

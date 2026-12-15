@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Runtime.Meta.Statistics;
 using Runtime.UI.CommonView;
 using Runtime.UI.Core;
+using UnityEngine;
 
 #endregion
 
@@ -16,6 +17,11 @@ namespace Runtime.UI.WinLossCount
         private readonly WinLossStatistics _winLossStatistics;
         private readonly List<IPresenter> _presenters = new();
         private readonly ViewFactory _viewFactory;
+
+        private readonly Color _winNameColor = new(0, 231, 144);
+        private readonly Color _winValueColor = new(179, 255, 181);
+        private readonly Color _lossNameColor = new(243, 115, 86);
+        private readonly Color _lossValueColor = new(233, 145, 140);
 
         public WinLossPresenter(DoubleTextListView listView, ProjectPresentersFactory projectPresentersFactory, WinLossStatistics winLossStatistics,
             ViewFactory viewFactory)
@@ -40,11 +46,19 @@ namespace Runtime.UI.WinLossCount
         {
             DoubleTextView winView = _viewFactory.CreateView<DoubleTextView>(ViewIDs.DoubleTextView);
             DoubleTextPresenter<int> winPresenter = _projectPresentersFactory.CreateDoubleTextPresenter(winView, _winLossStatistics.WinCount, "W");
+
+            winView.SetNameColor(_winNameColor);
+            winView.SetValueColor(_winValueColor);
+
             _presenters.Add(winPresenter);
             _listView.AddElement(winView);
 
             DoubleTextView lossView = _viewFactory.CreateView<DoubleTextView>(ViewIDs.DoubleTextView);
             DoubleTextPresenter<int> lossPresenter = _projectPresentersFactory.CreateDoubleTextPresenter(lossView, _winLossStatistics.LoseCount, "L");
+
+            lossView.SetNameColor(_lossNameColor);
+            lossView.SetValueColor(_lossValueColor);
+
             _presenters.Add(lossPresenter);
             _listView.AddElement(lossView);
         }
